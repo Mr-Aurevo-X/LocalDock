@@ -8,3 +8,7 @@ _artifacts/
 .flatpak-builder/
 __pycache__/
 .pytest_cache/
+
+# Optional local secrets
+.env
+.env.*
