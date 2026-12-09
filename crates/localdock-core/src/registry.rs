@@ -111,6 +111,21 @@ impl Registry {
     }
 
     fn revalidate_apps(&mut self) -> Result<(), LocalDockError> {
+        // A root or project folder that was moved or deleted is stale, not tampered:
+        // drop it instead of refusing the whole registry. Dropping can only narrow access.
+        self.allowed_roots.retain(|root| root.exists());
+        self.apps.retain(|app| {
+            let present = app.cwd.exists();
+            if !present {
+                eprintln!(
+                    "LocalDock: app {} ignoree, dossier introuvable : {}",
+                    app_label(app),
+                    app.cwd.display()
+                );
+            }
+            present
+        });
+
         for app in &mut self.apps {
             let label = app_label(app);
             validate_command(&app.command).map_err(|err| LocalDockError::InvalidRegistryApp {

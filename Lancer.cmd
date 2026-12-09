@@ -2,6 +2,12 @@
 setlocal
 cd /d "%~dp0"
 
+REM Zip de release : l'exe est a cote de ce fichier.
+if exist "localdock.exe" (
+  start "" "localdock.exe"
+  exit /b 0
+)
+
 if exist "target\release\localdock.exe" (
   start "" "target\release\localdock.exe"
   exit /b 0
