@@ -251,3 +251,63 @@ fn remove_app_and_get() {
 
     cleanup_dir(&root);
 }
+
+#[test]
+fn load_drops_app_whose_folder_was_deleted() {
+    let root = temp_test_dir();
+    let kept = root.join("kept");
+    let gone = root.join("gone");
+    std::fs::create_dir_all(&kept).unwrap();
+    std::fs::create_dir_all(&gone).unwrap();
+    let path = root.join("apps.json");
+    let mut reg = Registry::default_empty();
+    reg.allowed_roots.push(root.clone());
+    for (name, cwd) in [("kept", &kept), ("gone", &gone)] {
+        reg.add_app(AppEntry {
+            id: Uuid::new_v4().to_string(),
+            name: name.into(),
+            cwd: cwd.clone(),
+            command: "npm".into(),
+            args: vec![],
+            preferred_port: None,
+            force_loopback: true,
+            enabled: true,
+        })
+        .unwrap();
+    }
+    reg.save(&path).unwrap();
+    std::fs::remove_dir_all(&gone).unwrap();
+
+    let loaded = Registry::load(&path).unwrap();
+    assert_eq!(loaded.apps.len(), 1);
+    assert_eq!(loaded.apps[0].name, "kept");
+    cleanup_dir(&root);
+}
+
+#[test]
+fn load_ignores_deleted_root_and_its_apps() {
+    let root = temp_test_dir();
+    let child = root.join("proj");
+    std::fs::create_dir_all(&child).unwrap();
+    let path = std::env::temp_dir().join(format!("ld-reg-{}.json", Uuid::new_v4()));
+    let mut reg = Registry::default_empty();
+    reg.allowed_roots.push(root.clone());
+    reg.add_app(AppEntry {
+        id: Uuid::new_v4().to_string(),
+        name: "moved".into(),
+        cwd: child,
+        command: "npm".into(),
+        args: vec![],
+        preferred_port: None,
+        force_loopback: true,
+        enabled: true,
+    })
+    .unwrap();
+    reg.save(&path).unwrap();
+    cleanup_dir(&root);
+
+    let loaded = Registry::load(&path).unwrap();
+    assert!(loaded.allowed_roots.is_empty());
+    assert!(loaded.apps.is_empty());
+    let _ = std::fs::remove_file(&path);
+}

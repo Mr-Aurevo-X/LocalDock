@@ -842,7 +842,24 @@ fn strip_host_gtk_modules() {
 fn main() {
     strip_host_gtk_modules();
     let registry_path = config_path().expect("resolve LocalDock registry path");
-    let registry = load_or_create_registry(&registry_path).expect("load LocalDock registry");
+    let registry = match load_or_create_registry(&registry_path) {
+        Ok(registry) => registry,
+        Err(err) => {
+            // Refused registry (tampered command or path): keep it aside and start clean
+            // rather than crashing before any window opens.
+            let stamp = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_secs())
+                .unwrap_or(0);
+            let aside = registry_path.with_extension(format!("json.invalid-{stamp}"));
+            eprintln!(
+                "LocalDock: registre refuse ({err}), mis de cote dans {}",
+                aside.display()
+            );
+            let _ = std::fs::rename(&registry_path, &aside);
+            load_or_create_registry(&registry_path).expect("create empty LocalDock registry")
+        }
+    };
 
     tauri::Builder::default()
         .manage(AppState {
