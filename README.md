@@ -10,6 +10,8 @@
 
 **Linux:** use **[Hub Dev](https://github.com/Mr-Aurevo-X/Hub-Dev-Linux)** — not LocalDock.
 
+![LocalDock](docs/screenshots/ui.png)
+
 ## Overview
 
 - **Home** — open-port count, manually registered apps, trusted roots + **Browse** / scan
