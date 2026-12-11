@@ -460,7 +460,7 @@ fn open_loopback(url: String) -> CommandResult<()> {
     open_url(&url)
 }
 
-/// Voluntary support / contact links (Discord, PayPal, Revolut, GitHub).
+/// Voluntary support / contact links (Discord, GitHub).
 /// Not a license fee — allowlisted HTTPS only, opened in the system browser.
 #[tauri::command]
 fn open_support(kind: String) -> CommandResult<()> {
