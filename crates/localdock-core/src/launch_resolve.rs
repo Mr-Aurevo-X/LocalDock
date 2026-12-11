@@ -74,17 +74,18 @@ pub fn parse_node_invocation(script: &str) -> Option<(String, Vec<String>)> {
     }
     Some((
         "node".to_string(),
-        parts.iter().skip(1).map(|part| (*part).to_string()).collect(),
+        parts
+            .iter()
+            .skip(1)
+            .map(|part| (*part).to_string())
+            .collect(),
     ))
 }
 
 fn read_package_script(cwd: &Path, name: &str) -> Option<String> {
     let raw = std::fs::read_to_string(cwd.join("package.json")).ok()?;
     let json: Value = serde_json::from_str(&raw).ok()?;
-    json.get("scripts")?
-        .get(name)?
-        .as_str()
-        .map(str::to_string)
+    json.get("scripts")?.get(name)?.as_str().map(str::to_string)
 }
 
 fn program_available(command: &str) -> bool {
@@ -106,9 +107,7 @@ fn host_binary_exists(name: &str) -> bool {
         &[],
     );
     cmd.stdout(Stdio::null()).stderr(Stdio::null());
-    cmd.status()
-        .map(|status| status.success())
-        .unwrap_or(false)
+    cmd.status().map(|status| status.success()).unwrap_or(false)
 }
 
 fn is_safe_binary_name(name: &str) -> bool {
@@ -143,12 +142,8 @@ mod tests {
             r#"{"scripts":{"dev:local":"node scripts/dev-local.mjs"}}"#,
         )
         .unwrap();
-        let (program, args) = unwrap_node_script(
-            &dir,
-            "pnpm",
-            &["run".into(), "dev:local".into()],
-        )
-        .expect("unwrap");
+        let (program, args) =
+            unwrap_node_script(&dir, "pnpm", &["run".into(), "dev:local".into()]).expect("unwrap");
         assert_eq!(program, "node");
         assert_eq!(args, vec!["scripts/dev-local.mjs"]);
         let _ = std::fs::remove_dir_all(&dir);
@@ -166,12 +161,8 @@ mod tests {
             r#"{"scripts":{"dev:local":"node scripts/dev-local.mjs"}}"#,
         )
         .unwrap();
-        let (program, args) = resolve_launch(
-            "pnpm",
-            &["run".into(), "dev:local".into()],
-            &dir,
-        )
-        .expect("fallback");
+        let (program, args) =
+            resolve_launch("pnpm", &["run".into(), "dev:local".into()], &dir).expect("fallback");
         assert_eq!(program, "node");
         assert_eq!(args, vec!["scripts/dev-local.mjs"]);
         let _ = std::fs::remove_dir_all(&dir);

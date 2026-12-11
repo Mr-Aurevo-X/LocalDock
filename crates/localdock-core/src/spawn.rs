@@ -54,7 +54,8 @@ impl ProcessManager {
         }
 
         let log = std::env::temp_dir().join(format!("localdock-{}.log", app.id));
-        let mut child = start_command_logged(&command, &final_args, &app.cwd, &env_pairs, Some(&log))?;
+        let mut child =
+            start_command_logged(&command, &final_args, &app.cwd, &env_pairs, Some(&log))?;
         std::thread::sleep(Duration::from_millis(200));
         if let Some(status) = child.try_wait()? {
             let tail = std::fs::read_to_string(&log)
@@ -245,8 +246,8 @@ fn resolve_windows_program(program: &str) -> PathBuf {
         ]
     };
 
-    let mut dirs: Vec<PathBuf> = std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default())
-        .collect();
+    let mut dirs: Vec<PathBuf> =
+        std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default()).collect();
     if let Some(appdata) = std::env::var_os("APPDATA") {
         dirs.push(PathBuf::from(appdata).join("npm"));
     }

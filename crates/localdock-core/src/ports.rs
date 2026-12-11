@@ -158,9 +158,9 @@ pub fn filter_display_rows(rows: Vec<PortRow>, managed_pids: &HashSet<u32>) -> V
 
 pub fn attach_app_labels(rows: &mut [PortRow], apps: &[AppHint]) {
     for row in rows {
-        let matched = apps.iter().find(|app| {
-            app.preferred_port == Some(row.port) || path_mentioned(row, &app.cwd)
-        });
+        let matched = apps
+            .iter()
+            .find(|app| app.preferred_port == Some(row.port) || path_mentioned(row, &app.cwd));
         let Some(app) = matched else {
             continue;
         };
@@ -585,7 +585,7 @@ mod platform {
     use std::path::Path;
     use std::ptr::null_mut;
     use windows_sys::Win32::Foundation::{
-        CloseHandle, FILETIME, ERROR_INSUFFICIENT_BUFFER, NO_ERROR,
+        CloseHandle, ERROR_INSUFFICIENT_BUFFER, FILETIME, NO_ERROR,
     };
     use windows_sys::Win32::NetworkManagement::IpHelper::{
         GetExtendedTcpTable, MIB_TCP6ROW_OWNER_PID, MIB_TCPROW_OWNER_PID,
@@ -627,7 +627,10 @@ mod platform {
             rows.push(make_row(
                 port_from_windows(row.dwLocalPort),
                 row.dwOwningPid,
-                process_details(row.dwOwningPid, names.get(&row.dwOwningPid).map(String::as_str)),
+                process_details(
+                    row.dwOwningPid,
+                    names.get(&row.dwOwningPid).map(String::as_str),
+                ),
                 addr,
             ));
         }
@@ -655,7 +658,10 @@ mod platform {
             rows.push(make_row(
                 port_from_windows(row.dwLocalPort),
                 row.dwOwningPid,
-                process_details(row.dwOwningPid, names.get(&row.dwOwningPid).map(String::as_str)),
+                process_details(
+                    row.dwOwningPid,
+                    names.get(&row.dwOwningPid).map(String::as_str),
+                ),
                 addr,
             ));
         }
@@ -778,7 +784,15 @@ mod platform {
             dwLowDateTime: 0,
             dwHighDateTime: 0,
         };
-        let ok = unsafe { GetProcessTimes(handle, &mut creation, &mut exit_time, &mut kernel, &mut user) };
+        let ok = unsafe {
+            GetProcessTimes(
+                handle,
+                &mut creation,
+                &mut exit_time,
+                &mut kernel,
+                &mut user,
+            )
+        };
         if ok == 0 {
             return None;
         }

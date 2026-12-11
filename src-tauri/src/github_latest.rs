@@ -161,11 +161,7 @@ mod tests {
 
     #[test]
     fn parse_latest_body_treats_not_found_as_no_release() {
-        let info = parse_latest_body(
-            r#"{"message":"Not Found"}"#,
-            "0.1.0",
-        )
-        .unwrap();
+        let info = parse_latest_body(r#"{"message":"Not Found"}"#, "0.1.0").unwrap();
         assert!(info.ok);
         assert!(!info.newer);
         assert!(info.remote.is_empty());

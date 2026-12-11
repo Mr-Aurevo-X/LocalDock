@@ -164,7 +164,11 @@ fn import_windows_locals(state: State<'_, AppState>) -> CommandResult<ImportWind
         for root in &win.allowed_roots {
             match remap_existing_dir(root, &system_root) {
                 Some(mapped) => {
-                    if !registry.allowed_roots.iter().any(|existing| existing == &mapped) {
+                    if !registry
+                        .allowed_roots
+                        .iter()
+                        .any(|existing| existing == &mapped)
+                    {
                         registry.allowed_roots.push(mapped);
                         roots_added += 1;
                     }
@@ -471,7 +475,7 @@ fn open_support(kind: String) -> CommandResult<()> {
 fn support_url(kind: &str) -> CommandResult<&'static str> {
     match kind.trim().to_ascii_lowercase().as_str() {
         "discord" => Ok("https://discord.com/users/406891052516114442"),
-                        "github" => Ok("https://github.com/Mr-Aurevo-X"),
+        "github" => Ok("https://github.com/Mr-Aurevo-X"),
         _ => Err("unsupported support link".to_string()),
     }
 }
@@ -549,9 +553,7 @@ fn open_release(url: Option<String>) -> CommandResult<()> {
 fn pick_folder() -> CommandResult<Option<String>> {
     #[cfg(windows)]
     {
-        let picked = rfd::FileDialog::new()
-            .set_title("LocalDock")
-            .pick_folder();
+        let picked = rfd::FileDialog::new().set_title("LocalDock").pick_folder();
         return Ok(picked.map(|path| display_path(&path)));
     }
 
@@ -562,9 +564,7 @@ fn pick_folder() -> CommandResult<Option<String>> {
 
     #[cfg(not(any(windows, target_os = "linux")))]
     {
-        let picked = rfd::FileDialog::new()
-            .set_title("LocalDock")
-            .pick_folder();
+        let picked = rfd::FileDialog::new().set_title("LocalDock").pick_folder();
         Ok(picked.map(|path| display_path(&path)))
     }
 }

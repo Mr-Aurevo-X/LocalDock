@@ -61,8 +61,7 @@ pub fn remap_windows_path(raw: &str, system_root: &Path) -> Option<PathBuf> {
 }
 
 pub fn is_windows_system_root(path: &Path) -> bool {
-    path.join("Windows").join("System32").is_dir()
-        || path.join("Windows").join("system32").is_dir()
+    path.join("Windows").join("System32").is_dir() || path.join("Windows").join("system32").is_dir()
 }
 
 pub fn mount_candidates() -> Vec<PathBuf> {
@@ -165,7 +164,10 @@ pub fn find_windows_localdock_registries() -> Vec<PathBuf> {
         for entry in entries.flatten() {
             let name = entry.file_name();
             let name = name.to_string_lossy();
-            if SKIP_WINDOWS_USERS.iter().any(|skip| name.eq_ignore_ascii_case(skip)) {
+            if SKIP_WINDOWS_USERS
+                .iter()
+                .any(|skip| name.eq_ignore_ascii_case(skip))
+            {
                 continue;
             }
             let apps = entry
