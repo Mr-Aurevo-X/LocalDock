@@ -72,47 +72,14 @@
     return (NOTE_LABELS[lang()] || NOTE_LABELS.fr)[note] || note;
   }
 
-  async function ensureApi() {
-    if (global.pywebview && global.pywebview.api) return global.pywebview.api;
-    return new Promise((resolve) => {
-      let tries = 0;
-      const tick = () => {
-        if (global.pywebview && global.pywebview.api) {
-          resolve(global.pywebview.api);
-          return;
-        }
-        if (++tries > 40) {
-          resolve(null);
-          return;
-        }
-        setTimeout(tick, 50);
-      };
-      tick();
-    });
-  }
-
-  async function fetchAssets() {
-    try {
-      const api = await ensureApi();
-      if (api && typeof api.list_crypto_donations === "function") {
-        const res = await api.list_crypto_donations();
-        if (res && res.ok && Array.isArray(res.assets)) return res.assets;
-      }
-    } catch (_) {}
+  function fetchAssets() {
     if (global.MrAurevoXCrypto && Array.isArray(global.MrAurevoXCrypto.FALLBACK_ASSETS)) {
       return global.MrAurevoXCrypto.FALLBACK_ASSETS;
     }
     return [];
   }
 
-  async function copyAsset(id, address) {
-    try {
-      const api = await ensureApi();
-      if (api && typeof api.copy_crypto_address === "function") {
-        const res = await api.copy_crypto_address(id);
-        if (res && res.ok) return true;
-      }
-    } catch (_) {}
+  async function copyAsset(address) {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(address);
@@ -216,7 +183,7 @@
       btn.className = "crypto-copy-btn";
       btn.textContent = t("copy");
       btn.addEventListener("click", async () => {
-        const ok = await copyAsset(row.id, row.address);
+        const ok = await copyAsset(row.address);
         if (toast) toast.textContent = ok ? t("copied") : t("fail");
       });
       tdAct.appendChild(btn);
@@ -234,7 +201,7 @@
     const tbody = dlg.querySelector("#cryptoTbody");
     const toast = dlg.querySelector("#cryptoToast");
     if (toast) toast.textContent = "";
-    const assets = await fetchAssets();
+    const assets = fetchAssets();
     if (tbody) renderRows(tbody, assets, toast);
     if (typeof dlg.showModal === "function") dlg.showModal();
     else dlg.setAttribute("open", "");
@@ -243,34 +210,6 @@
 
   function wireSupportStrip(root) {
     const host = root || document;
-    host.querySelectorAll(".hub-support").forEach((el) => {
-      if (el.dataset.cryptoWired === "1") return;
-      el.dataset.cryptoWired = "1";
-      el.addEventListener("click", async (ev) => {
-        const btn = ev.target.closest("[data-support]");
-        if (!btn) return;
-        const kind = (btn.dataset.support || "").toLowerCase();
-        if (kind === "crypto") {
-          ev.preventDefault();
-          ev.stopPropagation();
-          await open();
-          return;
-        }
-        if (kind === "discord") {
-          try {
-            const api = await ensureApi();
-            if (api && typeof api.open_support_url === "function") {
-              await api.open_support_url("discord");
-              return;
-            }
-          } catch (_) {}
-          const url =
-            (global.MrAurevoXSupport && global.MrAurevoXSupport.url("discord")) ||
-            "";
-          if (url) global.open(url, "_blank", "noopener,noreferrer");
-        }
-      });
-    });
     host.querySelectorAll('[data-support="crypto"]').forEach((btn) => {
       if (!btn.textContent) {
         btn.textContent = t("btn");
