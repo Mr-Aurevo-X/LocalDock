@@ -692,6 +692,13 @@ function wireUi() {
   });
 
   els.btnAbout?.addEventListener("click", openAbout);
+  let versionClicks = 0;
+  els.aboutVersion?.addEventListener("click", () => {
+    versionClicks += 1;
+    if (versionClicks === 5) {
+      els.aboutVersion.textContent = `${t("aboutVersion", { ver: state.version })} — crafted by Mr-Aurevo-X`;
+    }
+  });
   els.btnCopyRepo?.addEventListener("click", () => {
     const url = document.getElementById("aboutRepoUrl")?.value || "";
     copyText(url, els.aboutCopyHint);
