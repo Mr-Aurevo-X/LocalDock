@@ -501,9 +501,9 @@ async function loadLegal(doc) {
     text = text.replace(/\{\{PRODUCT\}\}/g, "LocalDock");
     els.aboutLegalBody.hidden = false;
     els.aboutLegalBody.textContent = text;
-  } catch (error) {
+  } catch {
     els.aboutLegalBody.hidden = false;
-    els.aboutLegalBody.textContent = error?.message || String(error);
+    els.aboutLegalBody.textContent = t("aboutLegalLoadFail", { file });
   }
 }
 
