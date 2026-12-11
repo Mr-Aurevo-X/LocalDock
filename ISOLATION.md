@@ -30,7 +30,7 @@ Run the setup inside the sandbox. Windows Sandbox includes WebView2 on current W
 
 ## 3. Building from source
 
-Pinned toolchain: Rust stable (see `rust-version` in `src-tauri/Cargo.toml`), Node.js LTS, `@tauri-apps/cli` pinned in `package.json`, Rust crates locked in `src-tauri/Cargo.lock`. `npm run tauri build` produces the same NSIS installer, and `scripts\package-localdock-zip.ps1` the portable zip.
+Toolchain: Rust stable and the Tauri CLI 2 (`cargo install tauri-cli --version "^2" --locked`); Rust crates are locked in `Cargo.lock`. `cargo tauri build` (run in `src-tauri`) produces the same NSIS installer, and `scripts\package-localdock-zip.ps1` the portable zip. No Node.js is needed.
 
 ## 4. No OS-forever promise
 

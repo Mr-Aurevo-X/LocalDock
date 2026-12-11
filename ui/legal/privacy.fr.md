@@ -1,30 +1,64 @@
-Politique de confidentialité / RGPD — LocalDock
+# Confidentialité — LocalDock
+
 Éditeur : Mr-Aurevo-X · Produit : LocalDock
-Copyright © 2026 Mr-Aurevo-X. Tous droits réservés.
 
-1. Collecte par l’éditeur : aucune
-Mr-Aurevo-X ne collecte pas de données personnelles sur ses serveurs. Pas de tracker analytics, pas de télémétrie crash, pas de compte utilisateur, pas de minage d’usage en arrière-plan.
+LocalDock fonctionne sur votre PC. Pas de compte, pas d’analytics, pas de télémétrie, pas de
+rapport de plantage. L’éditeur (Mr-Aurevo-X) n’exploite aucun serveur et ne reçoit aucune donnée
+de l’app.
 
-Sans collecte, traitement, stockage ni transmission vers un serveur Mr-Aurevo-X, les droits RGPD qui supposent un fichier côté éditeur (accès / effacement serveur) ne s’appliquent pas. Vous pouvez désinstaller le logiciel et supprimer les réglages locaux à tout moment.
+## 1. Connexions réseau faites par LocalDock
 
-2. Architecture local-first
-Exécution locale sous Windows (interface rendue par Microsoft Edge WebView2). Préférences : dossier d’installation et/ou %LOCALAPPDATA%\Mr-Aurevo-X. Résultats : là où vous les enregistrez.
+LocalDock n’écoute aucun port. Il ne fait qu’un seul type de connexion sortante :
 
-Certaines apps Mr-Aurevo-X utilisent le réseau pour des fonctions précises, quand vous les utilisez. La liste ci-dessous couvre toute la suite : seules les fonctions réellement présentes dans LocalDock s’y appliquent, et son README les indique.
+| Quand | Hôte | Ce qui est envoyé |
+|---|---|---|
+| Au démarrage, et quand vous réactivez la vérification dans À propos, **seulement si** « Vérifier les nouvelles versions sur GitHub » est activé (activé par défaut) | `api.github.com` | Une requête HTTPS `GET /repos/Mr-Aurevo-X/LocalDock/releases/latest`, faite avec le `curl.exe` fourni par Windows. GitHub voit votre adresse IP, un en-tête `User-Agent` indiquant LocalDock et sa version, et les en-têtes HTTPS standard. Rien sur vos projets, chemins ou réglages. La politique de confidentialité de GitHub s’applique. |
 
-3. Exceptions réseau (pas de télémétrie éditeur)
-- Notification de nouvelle version : comparaison de version locale vs GitHub Latest (pas de téléchargement).
-- Trad-X : Google Translate via deep_translator — le texte quitte le PC.
-- Traffic réputation (opt-in) : URLhaus / AbuseIPDB (+ liens VirusTotal / Talos).
-- Tests NetAdmin / NetMap : hôtes que vous saisissez.
-- Métriques Accueil : 127.0.0.1 uniquement.
-- Bouton Discord : site de l’opérateur. Dons crypto : copie locale d’adresses (pas de navigation).
+Désactivez la vérification dans À propos : LocalDock ne fait alors plus aucune connexion sortante.
 
-WifiKey affiche des clés déjà présentes sur le PC ; elles ne partent pas vers Mr-Aurevo-X. Presse-papiers / nettoyage / désinstall : chemins locaux que vous validez.
+## 2. Liens que vous choisissez d’ouvrir
 
-4. Liens de soutien
-Un clic Discord quitte l’app (politique Discord). Les dons crypto restent locaux (copie presse-papiers).
+Ils s’ouvrent dans votre navigateur, seulement quand vous cliquez. Le site ouvert voit ce que
+toute visite envoie (au minimum votre adresse IP), selon sa propre politique :
 
-5. Contact
-GitHub : https://github.com/Mr-Aurevo-X
-Discord (facultatif) : https://discord.com/users/406891052516114442
+- `github.com` — dépôt et releases LocalDock (À propos, bandeau de mise à jour) ;
+- `discord.com` — bouton Discord facultatif ;
+- `http://127.0.0.1:<port>` / `http://localhost:<port>` — vos propres serveurs de dev (« Ouvrir »).
+
+La fenêtre des dons crypto copie seulement une adresse dans le presse-papiers. Rien n’est envoyé.
+
+## 3. Ce que LocalDock ne contrôle pas
+
+- **Les apps que vous lancez.** Les serveurs de dev enregistrés sont des programmes normaux.
+  LocalDock les oriente vers `127.0.0.1`, mais leur trafic réseau (gestionnaires de paquets, API)
+  leur appartient.
+- **L’installeur.** Si Microsoft Edge WebView2 Runtime manque (rare sous Windows 10/11),
+  l’installeur télécharge l’amorceur WebView2 chez Microsoft.
+- **WebView2.** L’interface est affichée par Microsoft Edge WebView2, composant Windows régi par les
+  conditions de Microsoft et vos réglages de diagnostic Windows.
+
+## 4. Données stockées sur votre PC
+
+| Chemin | Contenu |
+|---|---|
+| `%APPDATA%\LocalDock\apps.json` | Dossiers racines de confiance et apps enregistrées (nom, dossier, commande, arguments, port préféré) |
+| `%APPDATA%\LocalDock\history.json` | Les 80 dernières actions locales (ajout de racine, scan, enregistrement, démarrage, arrêt, kill, retrait) avec l’heure et le nom, dossier ou port |
+| `%APPDATA%\LocalDock\apps.json.invalid-<heure>` | Seulement si un registre est refusé au démarrage : le fichier refusé, mis de côté |
+| `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` | Langue et choix de vérification des versions, partagé avec les autres apps Mr-Aurevo-X |
+| `%LOCALAPPDATA%\dev.localdock.app\` | Données du navigateur WebView2 (cache) créées par Windows pour l’interface |
+| `%LOCALAPPDATA%\LocalDock\` | Le programme installé (version installeur) |
+
+Les chemins du registre et de l’historique sont aussi affichés dans À propos → « Chemins locaux ».
+
+## 5. Tout effacer
+
+1. Désinstallez LocalDock depuis Paramètres Windows → Applications (ou supprimez le dossier portable).
+2. Supprimez `%APPDATA%\LocalDock\` et `%LOCALAPPDATA%\dev.localdock.app\`.
+3. Supprimez `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` si aucune autre app Mr-Aurevo-X ne l’utilise.
+
+L’éditeur ne détient aucune donnée sur vous : il n’y a rien à demander ni à effacer de son côté.
+
+## 6. Contact
+
+Questions : ouvrez une issue sur <https://github.com/Mr-Aurevo-X/LocalDock/issues>.
+Failles de sécurité : voir `SECURITY.md` (signalement privé).

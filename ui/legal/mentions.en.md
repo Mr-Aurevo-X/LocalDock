@@ -1,15 +1,15 @@
 Legal notice — LocalDock
 Product: LocalDock
 Publisher: Mr-Aurevo-X
-Copyright © 2026 Mr-Aurevo-X. All rights reserved.
+Copyright (C) 2026 Mr-Aurevo-X
 
-“LocalDock” means this application. “Mr-Aurevo-X Suite” means the set of apps from the same publisher. “Mr-Aurevo-X” means the publisher.
+License: GNU General Public License v3.0 or later (GPL-3.0-or-later). LocalDock is free software: you may use, study, change and share it under that license.
+Source code: https://github.com/Mr-Aurevo-X/LocalDock
+Releases are hosted on GitHub (Microsoft).
 
-Each tool may display: “© 2026 Mr-Aurevo-X”. Full legal text lives in About.
+Provided as is, without warranty, to the extent permitted by law (GPL sections 15 and 16).
+No automatic updates and no commitment to future versions.
 
-Contact / repositories: GitHub organization Mr-Aurevo-X
-Release hosting: GitHub (Microsoft)
+Names and icons: "Mr-Aurevo-X" and "LocalDock" are not licensed by the GPL — see TRADEMARK.md.
 
-Software is free for non-commercial use (LICENSE), with no automatic updates and no commitment to future versions.
-
-Optional support: Discord (browser) · crypto tips (local copy) — see README.
+Optional support: Discord (opens your browser) · crypto tips (address copied locally). Donations are voluntary, are not a license fee and cannot be refunded.

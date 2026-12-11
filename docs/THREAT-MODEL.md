@@ -1,8 +1,8 @@
-# LocalDock — Security Policy
+# LocalDock — Threat model and security design
+
+To report a vulnerability, see [`SECURITY.md`](../SECURITY.md).
 
 LocalDock is a **local-only** launcher for loopback dev servers. The controller process must not expose a network control plane. The only optional outbound call is a **read-only GitHub Latest** check when the user leaves that toggle on.
-
-See also: [design spec](superpowers/specs/2026-08-21-localdock-design.md).
 
 ## Threat model
 
@@ -39,7 +39,7 @@ Child dev server (prefer 127.0.0.1 bind)
 - **CSP:** `default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'` in `tauri.conf.json`.
 - **No updater plugin**, no HTTP/MCP portal, no remote URL configuration.
 - **`open_loopback`:** accepts only `http://127.0.0.1:<port>` or `http://localhost:<port>` before delegating to the OS opener.
-- **`open_support`:** allowlisted Discord / dons crypto / GitHub org only (voluntary; not telemetry).
+- **`open_support`:** allowlisted Discord / GitHub org only (voluntary; not telemetry).
 - **`check_github_latest` / `open_release`:** optional read-only GitHub Latest for `Mr-Aurevo-X/LocalDock`. No download, no install. Honors `checkGithubUpdates` in shared Mr-Aurevo-X settings.
 
 ## Dependency policy
@@ -81,7 +81,7 @@ rg -n "https?://" crates src-tauri/src ui --glob '!docs/**'
 Permitted matches:
 
 - Loopback open URL builders: `http://127.0.0.1:…` and `http://localhost:…`
-- Allowlisted support / legal contact URLs only (Discord, dons crypto, GitHub org / LocalDock repo) used by `open_support`, `open_release`, and `ui/legal/*.md`
+- Allowlisted support / legal contact URLs only (Discord, GitHub org / LocalDock repo, the donations page) used by `open_support`, `open_release`, `ui/crypto_donations.json` and `ui/legal/*.md`
 - Optional GitHub Latest API: `https://api.github.com/repos/Mr-Aurevo-X/LocalDock/releases/latest`
 - No other remote `http://` or `https://` literals in application source
 
@@ -101,4 +101,4 @@ Before tagging a release:
 
 ## Reporting issues
 
-Report security concerns privately to the maintainer. Do not open public issues for unfixed exploit details.
+See [`SECURITY.md`](../SECURITY.md): report privately, never in a public issue.

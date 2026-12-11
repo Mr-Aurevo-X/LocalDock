@@ -8,7 +8,7 @@
 .DESCRIPTION
   Fails if LocalDock-owned Cargo.toml files declare HTTP client crates directly,
   or if application source contains disallowed http(s):// literals.
-  See docs/SECURITY.md for transitive Tauri exceptions.
+  See docs/THREAT-MODEL.md for transitive Tauri exceptions.
 #>
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -152,7 +152,7 @@ if (Get-Command semgrep -ErrorAction SilentlyContinue) {
     }
     Write-Host 'semgrep: no findings'
 } else {
-    Write-Warning 'semgrep not installed; skipped (install for release — see docs/SECURITY.md)'
+    Write-Warning 'semgrep not installed; skipped (install for release — see docs/THREAT-MODEL.md)'
 }
 
 Write-Host '== LocalDock: gitleaks secret scan =='
@@ -163,7 +163,7 @@ if (Get-Command gitleaks -ErrorAction SilentlyContinue) {
     }
     Write-Host 'gitleaks: no findings'
 } else {
-    Write-Warning 'gitleaks not installed; skipped (install for release — see docs/SECURITY.md)'
+    Write-Warning 'gitleaks not installed; skipped (install for release — see docs/THREAT-MODEL.md)'
 }
 
 Write-Host 'OK: LocalDock network dependency and URL gates passed.'

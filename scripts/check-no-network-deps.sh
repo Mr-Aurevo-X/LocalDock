@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Mr-Aurevo-X
 # LocalDock security gate: direct network deps + URL grep scan.
-# See docs/SECURITY.md for transitive Tauri exceptions.
+# See docs/THREAT-MODEL.md for transitive Tauri exceptions.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -118,7 +118,7 @@ if command -v semgrep >/dev/null 2>&1; then
   semgrep scan --config p/security-audit --error crates src-tauri ui
   echo "semgrep: no findings"
 else
-  echo "WARN: semgrep not installed; skipped (install for release — see docs/SECURITY.md)" >&2
+  echo "WARN: semgrep not installed; skipped (install for release — see docs/THREAT-MODEL.md)" >&2
 fi
 
 echo "== LocalDock: gitleaks secret scan =="
@@ -126,7 +126,7 @@ if command -v gitleaks >/dev/null 2>&1; then
   gitleaks detect --source "$ROOT" --no-banner
   echo "gitleaks: no findings"
 else
-  echo "WARN: gitleaks not installed; skipped (install for release — see docs/SECURITY.md)" >&2
+  echo "WARN: gitleaks not installed; skipped (install for release — see docs/THREAT-MODEL.md)" >&2
 fi
 
 echo "OK: LocalDock network dependency and URL gates passed."
