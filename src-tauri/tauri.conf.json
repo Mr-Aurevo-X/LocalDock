@@ -29,6 +29,12 @@
     "copyright": "Copyright (C) 2026 Mr-Aurevo-X",
     "license": "GPL-3.0-or-later",
     "licenseFile": "../LICENSE",
+    "resources": {
+      "../LICENSE": "LICENSE",
+      "../NOTICE": "NOTICE",
+      "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
+      "../TRADEMARK.md": "TRADEMARK.md"
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

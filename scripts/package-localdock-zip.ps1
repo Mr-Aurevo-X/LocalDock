@@ -45,6 +45,9 @@ try {
       "LICENSE.fr.md",
       "TERMS.md",
       "PRIVACY.md",
+      "SECURITY.md",
+      "TRADEMARK.md",
+      "THIRD_PARTY_NOTICES.md",
       "RELEASES.md"
     )) {
     $src = Join-Path $Root $item
