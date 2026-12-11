@@ -18,10 +18,10 @@
   <body class="theme-void-glow frameless" data-tool-title="LocalDock" data-tool-subtitle="">
     <header class="tool-titlebar" id="toolTitlebar">
       <div class="tool-title" id="toolTitleText" data-tauri-drag-region>LocalDock</div>
-      <div class="win-controls text" role="group" aria-label="Fenêtre">
-        <button type="button" class="win-btn" id="toolWinMin" title="Réduire" aria-label="Réduire">min</button>
-        <button type="button" class="win-btn" id="toolWinMax" title="Agrandir" aria-label="Agrandir">max</button>
-        <button type="button" class="win-btn win-close" id="toolWinClose" title="Fermer" aria-label="Fermer">close</button>
+      <div class="win-controls text" role="group" data-i18n-aria="winControlsAria" aria-label="Fenêtre">
+        <button type="button" class="win-btn" id="toolWinMin" data-i18n-title="winMin" data-i18n-aria="winMin" title="Réduire" aria-label="Réduire">min</button>
+        <button type="button" class="win-btn" id="toolWinMax" data-i18n-title="winMax" data-i18n-aria="winMax" title="Agrandir" aria-label="Agrandir">max</button>
+        <button type="button" class="win-btn win-close" id="toolWinClose" data-i18n-title="winClose" data-i18n-aria="winClose" title="Fermer" aria-label="Fermer">close</button>
       </div>
     </header>
 
@@ -149,7 +149,7 @@
           <p class="hub-support-note" data-i18n="supportNote">Si le boulot te plaît, un café — sinon profite.</p>
           <div class="hub-support-links">
             <button type="button" class="hub-support-btn" data-support="discord" title="Discord">Discord</button>
-            <button type="button" class="hub-support-btn" data-support="crypto" data-i18n="supportCrypto" title="Dons crypto">Dons crypto</button>
+            <button type="button" class="hub-support-btn" data-support="crypto" data-i18n="supportCrypto" data-i18n-title="supportCrypto" title="Dons crypto">Dons crypto</button>
           </div>
         </div>
         <button type="button" class="about-btn" id="btnAbout" data-i18n="aboutBtn">À propos</button>
@@ -178,7 +178,7 @@
         <p class="about-note" id="aboutUpdateHint" data-i18n="aboutHintOn">
           Quand activé : un appel API GitHub au démarrage (lecture seule, pas de téléchargement).
         </p>
-        <div class="about-repo" aria-label="Code source">
+        <div class="about-repo" data-i18n-aria="aboutRepoLabel" aria-label="Code source (GitHub)">
           <label class="about-repo-label" for="aboutRepoUrl" data-i18n="aboutRepoLabel">Code source (GitHub)</label>
           <div class="about-repo-row">
             <input

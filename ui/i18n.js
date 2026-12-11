@@ -5,6 +5,11 @@
 const DICT = {
   fr: {
     langSwitchAria: "Langue",
+    winControlsAria: "Fenêtre",
+    winMin: "Réduire",
+    winMax: "Agrandir",
+    winClose: "Fermer",
+    aboutCraftedBy: "façonné par Mr-Aurevo-X",
     supportCrypto: "Dons crypto",
     eyebrow: "Loopback only",
     lede: "Enregistre tes projets locaux, lance-les en loopback, inspecte les ports d’écoute — sans portail HTTP.",
@@ -129,6 +134,11 @@ const DICT = {
   },
   en: {
     langSwitchAria: "Language",
+    winControlsAria: "Window",
+    winMin: "Minimize",
+    winMax: "Maximize",
+    winClose: "Close",
+    aboutCraftedBy: "crafted by Mr-Aurevo-X",
     supportCrypto: "Crypto tips",
     eyebrow: "Loopback only",
     lede: "Register local projects, start them on loopback, inspect listening ports — no HTTP portal.",
@@ -278,6 +288,12 @@ function applyDom(lang) {
     const key = node.getAttribute("data-i18n-placeholder");
     if (key) {
       node.setAttribute("placeholder", t(key));
+    }
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach((node) => {
+    const key = node.getAttribute("data-i18n-title");
+    if (key) {
+      node.setAttribute("title", t(key));
     }
   });
   document.querySelectorAll("[data-i18n-aria]").forEach((node) => {

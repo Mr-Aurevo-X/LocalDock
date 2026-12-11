@@ -696,7 +696,7 @@ function wireUi() {
   els.aboutVersion?.addEventListener("click", () => {
     versionClicks += 1;
     if (versionClicks === 5) {
-      els.aboutVersion.textContent = `${t("aboutVersion", { ver: state.version })} — crafted by Mr-Aurevo-X`;
+      els.aboutVersion.textContent = `${t("aboutVersion", { ver: state.version })} — ${t("aboutCraftedBy")}`;
     }
   });
   els.btnCopyRepo?.addEventListener("click", () => {
