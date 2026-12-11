@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Mr-Aurevo-X
 use std::net::IpAddr;
 
+// Loopback only: what runs in the dock stays in the dock.
 const LOOPBACK_HOST: &str = "127.0.0.1";
 
 enum Framework {
