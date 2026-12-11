@@ -5,6 +5,7 @@
 const DICT = {
   fr: {
     langSwitchAria: "Langue",
+    supportCrypto: "Dons crypto",
     eyebrow: "Loopback only",
     lede: "Enregistre tes projets locaux, lance-les en loopback, inspecte les ports d’écoute — sans portail HTTP.",
     registryLabel: "Registre",
@@ -128,6 +129,7 @@ const DICT = {
   },
   en: {
     langSwitchAria: "Language",
+    supportCrypto: "Crypto tips",
     eyebrow: "Loopback only",
     lede: "Register local projects, start them on loopback, inspect listening ports — no HTTP portal.",
     registryLabel: "Registry",
