@@ -3,6 +3,7 @@ resolver = "2"
 members = ["crates/localdock-core", "src-tauri"]
 
 [workspace.package]
+authors = ["Mr-Aurevo-X"]
 edition = "2021"
 license = "GPL-3.0-or-later"
 version = "0.1.6"
