@@ -270,7 +270,7 @@
       });
     });
     host.querySelectorAll('[data-support="crypto"]').forEach((btn) => {
-      if (!btn.textContent || /paypal|revolut/i.test(btn.textContent)) {
+      if (!btn.textContent) {
         btn.textContent = t("btn");
       }
       btn.setAttribute("title", t("btn"));
