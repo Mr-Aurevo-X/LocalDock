@@ -5,7 +5,7 @@
 **Local-only** launcher for loopback dev servers.  
 **Free** · **100% local-first** · **Mr-Aurevo-X** · updates **not guaranteed**
 
-[Download LocalDock.zip](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest/download/LocalDock.zip) — Windows, `localdock.exe` + `Lancer.cmd` · **v0.1.3**  
+[Download the installer](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest) — `LocalDock_0.1.4_x64-setup.exe` (or portable zip `LocalDock.zip`) · **v0.1.4**  
 [All releases](https://github.com/Mr-Aurevo-X/LocalDock/releases)
 
 **Linux:** use **[Hub Dev](https://github.com/Mr-Aurevo-X/Hub-Dev-Linux)** — not LocalDock.
@@ -29,16 +29,17 @@
 
 | What | Where |
 |------|-------|
-| **App** | Extract `LocalDock.zip`, run `Lancer.cmd` (or `localdock.exe`) |
+| **App** | Installer `LocalDock_<version>_x64-setup.exe` (per-user, no admin) or portable zip |
 | Registry | `%APPDATA%\LocalDock\apps.json` |
 | History | `%APPDATA%\LocalDock\history.json` |
 | Prefs | `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` (shared across apps) |
 
-## Launch
+## Install
 
-1. Download [`LocalDock.zip`](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest/download/LocalDock.zip)  
-2. Extract anywhere  
-3. Run `Lancer.cmd` (or `localdock.exe`)
+1. Download `LocalDock_<version>_x64-setup.exe` from the [latest release](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest) and run it: per-user install (no admin rights), Start menu shortcut, uninstall from Settings → Apps  
+2. Update: run the newer setup (your app registry stays in `%APPDATA%\LocalDock\`)
+
+**Portable**: [`LocalDock.zip`](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest/download/LocalDock.zip), extract anywhere and run `Lancer.cmd` (or `localdock.exe`).
 
 Windows may show a warning: binaries are **not signed**. That is **SmartScreen**, not an antivirus “virus” verdict.
 
@@ -68,6 +69,13 @@ Stable Rust + WebView2 (Windows).
 cargo test -p localdock-core
 cargo build --release -p localdock
 .\Lancer.cmd
+```
+
+Windows installer (NSIS, needs `cargo install tauri-cli --version "^2"`):
+
+```powershell
+cd src-tauri
+cargo tauri build   # -> target\release\bundle\nsis\LocalDock_<version>_x64-setup.exe
 ```
 
 ```powershell

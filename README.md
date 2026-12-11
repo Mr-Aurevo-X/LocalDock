@@ -5,7 +5,7 @@
 Lanceur **local-only** pour tes serveurs de dev en loopback.  
 **Gratuit** · **100 % local-first** · **Mr-Aurevo-X** · mises à jour **non garanties**
 
-[Télécharger LocalDock.zip](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest/download/LocalDock.zip) — Windows, `localdock.exe` + `Lancer.cmd` · **v0.1.3**  
+[Télécharger l’installeur](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest) — `LocalDock_0.1.4_x64-setup.exe` (ou zip portable `LocalDock.zip`) · **v0.1.4**  
 [Toutes les releases](https://github.com/Mr-Aurevo-X/LocalDock/releases)
 
 **Linux :** passe par **[Hub Dev](https://github.com/Mr-Aurevo-X/Hub-Dev-Linux)** — pas par LocalDock.
@@ -29,16 +29,17 @@ Lanceur **local-only** pour tes serveurs de dev en loopback.
 
 | Quoi | Où |
 |------|-----|
-| **App** | Extrais `LocalDock.zip`, lance `Lancer.cmd` (ou `localdock.exe`) |
+| **App** | Installeur `LocalDock_<version>_x64-setup.exe` (par utilisateur, sans admin) ou zip portable |
 | Registre | `%APPDATA%\LocalDock\apps.json` |
 | Historique | `%APPDATA%\LocalDock\history.json` |
 | Préférences | `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` (partagé entre apps) |
 
-## Lancer
+## Installer
 
-1. Télécharge [`LocalDock.zip`](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest/download/LocalDock.zip)  
-2. Extrais où tu veux  
-3. Lance `Lancer.cmd` (ou `localdock.exe`)
+1. Télécharge `LocalDock_<version>_x64-setup.exe` sur la [dernière release](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest) et lance-le : installation par utilisateur (sans droits admin), raccourci menu Démarrer, désinstallation via Paramètres → Applications  
+2. Mise à jour : relance le nouveau setup (ton registre d’apps reste dans `%APPDATA%\LocalDock\`)
+
+**Portable** : [`LocalDock.zip`](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest/download/LocalDock.zip), extrais où tu veux et lance `Lancer.cmd` (ou `localdock.exe`).
 
 Windows peut afficher un avertissement : les binaires ne sont **pas signés**. C’est **SmartScreen**, pas un antivirus qui dit « virus ».
 

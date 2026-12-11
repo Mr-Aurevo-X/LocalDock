@@ -1,4 +1,4 @@
-Licences / notices — PC Command / Suite Mr-Aurevo-X (PC Command)
+Licences / notices — PC Command / Suite Mr-Aurevo-X (LocalDock)
 
 Code Mr-Aurevo-X : PolyForm Noncommercial License 1.0.0 (`LICENSE`). Marque : `TRADEMARK.md`.
 
