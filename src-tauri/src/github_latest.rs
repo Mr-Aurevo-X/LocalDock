@@ -106,7 +106,10 @@ fn fetch_latest_json() -> Result<String, String> {
             "-H".into(),
             "Accept: application/vnd.github+json".into(),
             "-H".into(),
-            "User-Agent: LocalDock-ReleaseNotice".into(),
+            format!(
+                "User-Agent: LocalDock/{} (+{REPO_PAGE})",
+                env!("CARGO_PKG_VERSION")
+            ),
             LATEST_API.into(),
         ],
         None,
