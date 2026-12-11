@@ -5,7 +5,7 @@
 **Local-only** launcher for loopback dev servers.  
 **Free** · **100% local-first** · **Mr-Aurevo-X** · updates **not guaranteed**
 
-[Download the installer](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest) — `LocalDock_0.1.4_x64-setup.exe` (or portable zip `LocalDock.zip`) · **v0.1.4**  
+[Download the installer](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest) — `LocalDock_0.1.5_x64-setup.exe` (or portable zip `LocalDock.zip`) · **v0.1.5**  
 [All releases](https://github.com/Mr-Aurevo-X/LocalDock/releases)
 
 **Linux:** use **[Hub Dev](https://github.com/Mr-Aurevo-X/Hub-Dev-Linux)** — not LocalDock.
