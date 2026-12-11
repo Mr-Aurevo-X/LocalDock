@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 mod github_latest;
 mod history;
 mod suite_settings;

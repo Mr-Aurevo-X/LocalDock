@@ -1,73 +1,102 @@
-[Français](README.md) · [English](README.en.md)
-
 # LocalDock
 
-Lanceur **local-only** pour tes serveurs de dev en loopback.  
-**Gratuit** · **100 % local-first** · **Mr-Aurevo-X** · mises à jour **non garanties**
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 
-[Télécharger l’installeur](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest) — `LocalDock_0.1.4_x64-setup.exe` (ou zip portable `LocalDock.zip`) · **v0.1.4**  
-[Toutes les releases](https://github.com/Mr-Aurevo-X/LocalDock/releases)
+**Local-only** launcher for loopback dev servers.  
+**Free** · **100% local-first** · **Mr-Aurevo-X** · updates **not guaranteed**
 
-**Linux :** passe par **[Hub Dev](https://github.com/Mr-Aurevo-X/Hub-Dev-Linux)** — pas par LocalDock.
+[Download the installer](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest) — `LocalDock_0.1.4_x64-setup.exe` (or portable zip `LocalDock.zip`) · **v0.1.4**  
+[All releases](https://github.com/Mr-Aurevo-X/LocalDock/releases)
 
-## Aperçu
+**Linux:** use **[Hub Dev](https://github.com/Mr-Aurevo-X/Hub-Dev-Linux)** — not LocalDock.
 
-- **Accueil** — nombre de ports ouverts, apps enregistrées à la main, racines de confiance + **Parcourir** / scan
-- **Ports ouverts** — nom du process, chemin, ligne de commande, ouvert depuis…
-- **Historique** — journal local sur **ce PC**
-- FR | EN dans l’app · chrome Void Glow (`min` / `max` / `close`)
+## Overview
 
-## Pourquoi LocalDock
+- **Home** — open-port count, manually registered apps, trusted roots + **Browse** / scan
+- **Open ports** — process name, path, command line, how long it has been open
+- **History** — local log on **this PC**
+- In-app FR | EN · Void Glow chrome (`min` / `max` / `close`)
 
-- Gratuit (usage non commercial, `LICENSE`) — pas de compte, pas d’abonnement
-- Local-first — **pas de télémétrie éditeur**, **pas de portail HTTP**
-- LocalDock n’écoute **aucun** port ; tes apps enfants sont orientées vers `127.0.0.1`
-- Seule connexion hors machine : vérif. version GitHub **si tu la laisses activée** dans À propos (lecture seule, pas de téléchargement)
-- Le registre (`apps.json`) est **propre à ce PC et à ce compte Windows** — les chemins ne suivent pas une install ailleurs
+## Why LocalDock
 
-## Sur ton PC
+- Free (non-commercial use, `LICENSE`) — no account, no subscription
+- Local-first — **no publisher telemetry**, **no HTTP portal**
+- LocalDock itself listens on **no** port; child apps are steered to `127.0.0.1`
+- Only off-machine call: GitHub version check **if you leave it on** in About (read-only, no download)
+- The registry (`apps.json`) is **this PC / this Windows account** — absolute paths do not follow you to another machine
 
-| Quoi | Où |
-|------|-----|
-| **App** | Installeur `LocalDock_<version>_x64-setup.exe` (par utilisateur, sans admin) ou zip portable |
-| Registre | `%APPDATA%\LocalDock\apps.json` |
-| Historique | `%APPDATA%\LocalDock\history.json` |
-| Préférences | `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` (partagé entre apps) |
+## On your PC
 
-## Installer
+| What | Where |
+|------|-------|
+| **App** | Installer `LocalDock_<version>_x64-setup.exe` (per-user, no admin) or portable zip |
+| Registry | `%APPDATA%\LocalDock\apps.json` |
+| History | `%APPDATA%\LocalDock\history.json` |
+| Prefs | `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` (shared across apps) |
 
-1. Télécharge `LocalDock_<version>_x64-setup.exe` sur la [dernière release](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest) et lance-le : installation par utilisateur (sans droits admin), raccourci menu Démarrer, désinstallation via Paramètres → Applications  
-2. Mise à jour : relance le nouveau setup (ton registre d’apps reste dans `%APPDATA%\LocalDock\`)
+## Install
 
-**Portable** : [`LocalDock.zip`](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest/download/LocalDock.zip), extrais où tu veux et lance `Lancer.cmd` (ou `localdock.exe`).
+1. Download `LocalDock_<version>_x64-setup.exe` from the [latest release](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest) and run it: per-user install (no admin rights), Start menu shortcut, uninstall from Settings → Apps  
+2. Update: run the newer setup (your app registry stays in `%APPDATA%\LocalDock\`)
 
-Windows peut afficher un avertissement : les binaires ne sont **pas signés**. C’est **SmartScreen**, pas un antivirus qui dit « virus ».
+**Portable**: [`LocalDock.zip`](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest/download/LocalDock.zip), extract anywhere and run `Lancer.cmd` (or `localdock.exe`).
 
-## Version officielle uniquement
+Windows may show a warning: binaries are **not signed**. That is **SmartScreen**, not an antivirus “virus” verdict.
 
-La seule version que je cautionne :
+## Official version only
+
+The only build I stand behind:
 
 **https://github.com/Mr-Aurevo-X/LocalDock**
 
-Un fork ou une copie modifiée ailleurs **n’est pas** ma version — je n’en suis pas responsable.  
-Logiciel **tel quel**, sans garantie — détails dans `LICENSE` et `PRIVACY.md`.
+A fork or modified copy elsewhere is **not** my version — I am not responsible for it.  
+Software **as is**, without warranty — see `LICENSE` and `PRIVACY.md`.
 
-## Légal
+## Legal
 
-- **100 % gratuit** (usage non commercial, PolyForm Noncommercial 1.0.0)
-- **Local-first** — pas de télémétrie éditeur
-- **Mise à jour non garantie** — vérif. GitHub optionnelle, pas d’install auto
+- **100% free** (non-commercial use, PolyForm Noncommercial 1.0.0)
+- **Local-first** — no publisher telemetry
+- **Updates not guaranteed** — optional GitHub check, no auto-install
 - **Copyright © 2026 Mr-Aurevo-X**
 
-À propos dans l’app : CGU, confidentialité, mentions, licences, chemins locaux.
+In-app About: terms, privacy, notices, licenses, local paths.
 
-## Soutien (optionnel)
+## Build from source
 
-Si le boulot te plaît, un café — sinon profite.
+Stable Rust + WebView2 (Windows).
+
+```powershell
+cargo test -p localdock-core
+cargo build --release -p localdock
+.\Lancer.cmd
+```
+
+Windows installer (NSIS, needs `cargo install tauri-cli --version "^2"`):
+
+```powershell
+cd src-tauri
+cargo tauri build   # -> target\release\bundle\nsis\LocalDock_<version>_x64-setup.exe
+```
+
+```powershell
+.\scripts\package-localdock-zip.ps1
+.\scripts\check-no-network-deps.ps1
+```
+
+Docs: `docs/SECURITY.md` · `RELEASES.md` · `ISOLATION.md` · `docs/QA-SMOKE.md`
+
+## Support (optional)
+
+If you like the work, a coffee — otherwise just enjoy.
 
 [![Discord](https://img.shields.io/badge/Discord-Mr--Aurevo--X-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=050807)](https://discord.com/users/406891052516114442)
 [![Crypto](https://img.shields.io/badge/Crypto-dons_·_tips-f7931a?style=for-the-badge&logo=bitcoin&logoColor=050807&labelColor=050807)](https://github.com/Mr-Aurevo-X#user-content-support)
 
 ---
 
-Rêvée par **Mr-Aurevo-X**. Cursor a réalisé le rêve.
+Dreamed by **Mr-Aurevo-X**. Cursor made the dream real.
+
+## License
+
+LocalDock is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE) (non-commercial use only).  
+See [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) and [`TRADEMARK.md`](TRADEMARK.md). Copyright (c) 2026 Mr-Aurevo-X.
