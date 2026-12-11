@@ -1,0 +1,16 @@
+# Changelog
+
+## 0.2.0
+
+- License changed to GPL-3.0-or-later. Versions 0.1.6 and earlier stay under the PolyForm Noncommercial License 1.0.0.
+- New legal files: `SECURITY.md` (private vulnerability reporting), `THIRD_PARTY_NOTICES.md`, rewritten `TERMS.md`, `PRIVACY.md`, `TRADEMARK.md` and `NOTICE`. The installer shows the GPL and ships `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md` and `TRADEMARK.md`; the portable zip carries them too.
+- About: source code link, GPL notice and "provided as is, without warranty".
+- Crypto tips window: donation terms shown (voluntary, not a license fee, no refund, check address and network); XRP marked "no destination tag".
+- The version check sends `LocalDock/<version>` as User-Agent.
+- Dependencies updated for RustSec advisories (`serde_json`, `url`, `cookie` and others).
+- Issues are welcome; pull requests are not accepted (issue templates added, the auto-close workflow removed).
+- Test fixtures no longer contain personal paths.
+
+## 0.1.6 and earlier
+
+See the [GitHub Releases](https://github.com/Mr-Aurevo-X/LocalDock/releases).
