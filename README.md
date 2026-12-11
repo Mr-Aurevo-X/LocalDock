@@ -51,10 +51,11 @@ Details: [PRIVACY.md](PRIVACY.md).
 
 ## Build from source
 
-You need stable Rust (MSVC toolchain) and the WebView2 runtime.
+You need stable Rust (MSVC toolchain) and the WebView2 runtime; Python with pytest runs the UI and packaging checks.
 
 ```powershell
 cargo test --workspace
+python -m pytest -q tests
 cargo build --release -p localdock
 .\Lancer.cmd
 ```

@@ -4,7 +4,7 @@
 
 test:
 	cargo test -p localdock-core
-	python3 -m pytest -q tests/test_flatpak_manifest.py
+	python3 -m pytest -q tests
 
 build:
 	cargo build --release -p localdock
