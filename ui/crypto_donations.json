@@ -80,7 +80,8 @@
       "symbol": "XLM",
       "name": "Stellar",
       "network": "Stellar",
-      "address": "GDISSPFVTPNKMVMX5OSNJBLS2DYBMP4ZTBPRSORHWXI4NJHFS5KKSBRN"
+      "address": "GDISSPFVTPNKMVMX5OSNJBLS2DYBMP4ZTBPRSORHWXI4NJHFS5KKSBRN",
+      "note": "no_memo"
     }
   ]
 }
