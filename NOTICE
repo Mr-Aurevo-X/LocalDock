@@ -1,6 +1,21 @@
-Required Notice: Copyright (c) 2026 Mr-Aurevo-X. https://github.com/Mr-Aurevo-X
+LocalDock
+Copyright (C) 2026 Mr-Aurevo-X
+https://github.com/Mr-Aurevo-X/LocalDock
 
-Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option)
+any later version.
 
-This software is licensed under the PolyForm Noncommercial License 1.0.0.
-See the LICENSE file for the full terms.
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with
+this program (file LICENSE). If not, see <https://www.gnu.org/licenses/>.
+
+Releases published before version 0.2.0 remain under their original license
+(PolyForm Noncommercial 1.0.0).
+
+Third-party components keep their own licenses: see THIRD_PARTY_NOTICES.md.
+The names "Mr-Aurevo-X" and "LocalDock" and the app icons: see TRADEMARK.md.

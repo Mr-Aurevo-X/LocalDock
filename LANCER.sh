@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
 # Lance LocalDock (natif). Compile si besoin, copie hors noexec.
 set +e
 SHARE="$(cd "$(dirname "$0")" && pwd)"

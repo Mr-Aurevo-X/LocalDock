@@ -1,4 +1,6 @@
 #Requires -Version 5.1
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
 <#
 .SYNOPSIS
   LocalDock security gate: direct network deps + URL grep scan.

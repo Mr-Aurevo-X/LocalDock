@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
 # LocalDock security gate: direct network deps + URL grep scan.
 # See docs/SECURITY.md for transitive Tauri exceptions.
 set -euo pipefail

@@ -1,5 +1,5 @@
-// Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
-// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mr-Aurevo-X
 use localdock_core::win_paths::{
     join_on_mount, looks_like_windows_path, remap_windows_path, strip_windows_extended_prefix,
     windows_drive_and_rest, windows_root_from_roaming_registry,

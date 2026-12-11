@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
 # Publie le .flatpak LocalDock sur linux-flatpak-releases.
 # N'écrase jamais les tags Gest / Crypto Tracker / Kit.
 #

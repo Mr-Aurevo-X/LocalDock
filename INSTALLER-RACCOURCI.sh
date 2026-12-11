@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
 # Raccourci Bureau → LANCER.sh (binaire natif).
 # Flatpak (menu + Bureau) : bash packaging/installer-raccourci-flatpak.sh
 set -e

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
 # Construit un bundle .flatpak (runtime Flathub GNOME 49 + Rust).
 set -euo pipefail
 
