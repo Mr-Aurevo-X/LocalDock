@@ -1,5 +1,5 @@
 Mentions légales — PC Command / Suite Mr-Aurevo-X
-Produit : PC Command
+Produit : LocalDock
 Éditeur : Mr-Aurevo-X
 Copyright © 2026 Mr-Aurevo-X. Tous droits réservés.
 
