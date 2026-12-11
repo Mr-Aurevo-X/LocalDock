@@ -1,18 +1,12 @@
 # Isolated runtime (Windows)
 
-PC Command hubs are **Windows desktop** apps: Python + UAC Administrator + Edge WebView2 + WinForms chrome. A Linux Docker image cannot run them. Isolation means a **frozen Windows runtime**, not a container OS swap.
+LocalDock is a **Windows desktop** app built with **Tauri v2**: a small native Rust binary that renders its HTML/JS UI with the **Microsoft Edge WebView2 Runtime** (built into Windows 10/11). It needs no Python and no admin rights. It only talks to loopback addresses (`127.0.0.1`) of the dev servers you register, plus the optional GitHub version check.
 
-## 1. Pinned Python venv (recommended)
+A Linux Docker image cannot run it. Isolation means a **frozen Windows runtime**, not a container OS swap.
 
-Use a dedicated interpreter (3.12.x recommended) next to the hub:
+## 1. Keep a known-good installer
 
-```bat
-py -3.12 -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-Lancer.cmd
-```
-
-`requirements.txt` uses **exact** `==` pins. Do not float versions if you want the same behavior next year.
+Each GitHub Release ships `LocalDock_<version>_x64-setup.exe` (NSIS, per-user install). Keep the installer of a version that works for you: reinstalling it restores that exact build. Preferences live outside the install folder and survive reinstalls.
 
 ## 2. Windows Sandbox
 
@@ -22,22 +16,26 @@ Create a `.wsb` file (example):
 <Configuration>
   <MappedFolders>
     <MappedFolder>
-      <HostFolder>C:\path\to\Hub-Systeme</HostFolder>
+      <HostFolder>C:\path\to\folder-with-setup</HostFolder>
       <ReadOnly>true</ReadOnly>
     </MappedFolder>
   </MappedFolders>
   <LogonCommand>
-    <Command>cmd.exe /c echo Mounted hub is read-only. Copy to a writable folder to run Lancer.cmd</Command>
+    <Command>cmd.exe /c echo Run LocalDock_*_x64-setup.exe from the mapped folder</Command>
   </LogonCommand>
 </Configuration>
 ```
 
-Copy the hub to a writable folder inside the sandbox, install Python + WebView2 Runtime, then `Lancer.cmd`.
+Run the setup inside the sandbox. Windows Sandbox includes WebView2 on current Windows builds; on older ones, install the WebView2 Runtime first.
 
-## 3. No OS-forever promise
+## 3. Building from source
 
-The publisher does **not** guarantee future Windows builds. Pinning + sandbox is how the app stays usable without waiting for patches.
+Pinned toolchain: Rust stable (see `rust-version` in `src-tauri/Cargo.toml`), Node.js LTS, `@tauri-apps/cli` pinned in `package.json`, Rust crates locked in `src-tauri/Cargo.lock`. `npm run tauri build` produces the same NSIS installer, and `scripts\package-localdock-zip.ps1` the portable zip.
 
-## 4. Windows SmartScreen (« potentially unsafe »)
+## 4. No OS-forever promise
 
-Windows may flag the app as **potentially unsafe** or show « Windows protected your PC »: official `.exe` builds are **not Authenticode-signed** (no paid publisher code-signing certificate) and may lack Microsoft download reputation. That is a **SmartScreen reputation warning**, not an antivirus malware verdict. You can run from source via `Lancer.cmd` / Python if you prefer. See also `TERMS.md`.
+The publisher does **not** guarantee future Windows builds. Keeping an installer + sandbox is how the app stays usable without waiting for patches.
+
+## 5. Windows SmartScreen ("potentially unsafe")
+
+Windows may flag the app as **potentially unsafe** or show "Windows protected your PC": official installers are **not Authenticode-signed** (no paid publisher code-signing certificate) and may lack Microsoft download reputation. That is a **SmartScreen reputation warning**, not an antivirus malware verdict. You can build from source if you prefer. See also `TERMS.md`.
