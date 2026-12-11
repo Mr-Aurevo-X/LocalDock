@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 use localdock_core::win_paths::{
     discover_windows_system_roots, find_windows_localdock_registries, join_on_mount,
     looks_like_windows_path, remap_windows_path, resolve_existing_dir, strip_windows_extended_prefix,

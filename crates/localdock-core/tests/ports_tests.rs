@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 use localdock_core::ports::{
     attach_app_labels, filter_display_rows, list_listeners, parse_ss_listen_line,
     parse_ss_local_address, well_known_listener, AppHint, PortRow,

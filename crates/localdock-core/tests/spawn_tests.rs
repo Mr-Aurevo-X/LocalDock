@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 use localdock_core::registry::AppEntry;
 use localdock_core::spawn::{start_command, ProcessManager};
 use localdock_core::LocalDockError;

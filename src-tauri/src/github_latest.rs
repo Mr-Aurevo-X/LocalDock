@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 use localdock_core::host_exec;
 use localdock_core::version::{is_remote_newer, normalize_version};
 use serde::{Deserialize, Serialize};

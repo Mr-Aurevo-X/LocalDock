@@ -38,8 +38,8 @@ try {
   foreach ($item in @(
       "Lancer.cmd",
       "README.md",
-      "README.en.md",
       "LICENSE",
+      "NOTICE",
       "LICENSE.fr.md",
       "TERMS.md",
       "PRIVACY.md",

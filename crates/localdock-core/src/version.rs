@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 //! Compare GitHub release tags with the local app version.
 
 pub fn normalize_version(raw: &str) -> String {
