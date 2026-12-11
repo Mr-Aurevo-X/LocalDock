@@ -6,6 +6,7 @@
 - New legal files: `SECURITY.md` (private vulnerability reporting), `THIRD_PARTY_NOTICES.md`, rewritten `TERMS.md`, `PRIVACY.md`, `TRADEMARK.md` and `NOTICE`. The installer shows the GPL and ships `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md` and `TRADEMARK.md`; the portable zip carries them too.
 - About: source code link, GPL notice and "provided as is, without warranty".
 - Crypto tips window: donation terms shown (voluntary, not a license fee, no refund, check address and network); XRP marked "no destination tag", XLM "no memo".
+- French and English everywhere: window controls, tooltips, the source link label and error messages now follow the language switch; a test checks that both languages have the same keys.
 - The version check sends `LocalDock/<version>` as User-Agent.
 - Dependencies updated for RustSec advisories (`serde_json`, `url`, `cookie` and others).
 - Issues are welcome; pull requests are not accepted (issue templates added, the auto-close workflow removed).
