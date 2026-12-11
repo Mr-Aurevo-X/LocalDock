@@ -97,7 +97,9 @@ $AllowPatterns = @(
     'http://localhost',
     'https://github\.com/Mr-Aurevo-X',
     'https://api\.github\.com/repos/Mr-Aurevo-X/LocalDock',
-    'https://discord\.com/users/406891052516114442'
+    'https://discord\.com/users/406891052516114442',
+    'https://www\.gnu\.org/licenses/',
+    'https://docs\.github\.com/site-policy/'
 )
 
 $rg = Get-Command rg -ErrorAction SilentlyContinue
@@ -117,8 +119,9 @@ if ($rg) {
     foreach ($path in $ScanPaths) {
         if (-not (Test-Path -LiteralPath $path)) { continue }
         Get-ChildItem -LiteralPath $path -Recurse -File | ForEach-Object {
+            $file = $_
             $i = 0
-            Get-Content -LiteralPath $_.FullName | ForEach-Object {
+            Get-Content -LiteralPath $file.FullName | ForEach-Object {
                 $i++
                 if ($_ -match 'https?://') {
                     $allowed = $false
@@ -126,7 +129,7 @@ if ($rg) {
                         if ($_ -match $pat) { $allowed = $true; break }
                     }
                     if (-not $allowed) {
-                        $rel = $_.FullName.Substring($Root.Length + 1)
+                        $rel = $file.FullName.Substring($Root.Length + 1)
                         $urlFailures += "${rel}:$i`:$_"
                     }
                 }
