@@ -81,7 +81,7 @@ rg -n "https?://" crates src-tauri/src ui --glob '!docs/**'
 Permitted matches:
 
 - Loopback open URL builders: `http://127.0.0.1:…` and `http://localhost:…`
-- Allowlisted support / legal contact URLs only (Discord, GitHub org / LocalDock repo, the donations page) used by `open_support`, `open_release`, `ui/crypto_donations.json` and `ui/legal/*.md`
+- Allowlisted support / legal contact URLs only (Discord, GitHub org / LocalDock repo, the donations page) used by `open_support`, `open_release`, `ui/support-crypto.js` and `ui/legal/*.md`
 - Optional GitHub Latest API: `https://api.github.com/repos/Mr-Aurevo-X/LocalDock/releases/latest`
 - No other remote `http://` or `https://` literals in application source
 
