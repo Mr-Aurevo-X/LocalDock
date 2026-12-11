@@ -1,6 +1,6 @@
 # Packaging Linux
 
-Pack officiel (sans cloner) : [`org.mraurevox.LocalDock.flatpak`](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest/download/org.mraurevox.LocalDock.flatpak) — install + raccourci : voir `README.md` § Linux.
+Sous Linux, utilise plutôt **[Hub Dev](https://github.com/Mr-Aurevo-X/Hub-Dev-Linux)** (voir `README.md`). Dernier pack Flatpak publié ici (ancien, v0.1.1) : [`org.mraurevox.LocalDock.flatpak`](https://github.com/Mr-Aurevo-X/LocalDock/releases/download/v0.1.1/org.mraurevox.LocalDock.flatpak).
 
 - `bash LANCER.sh` : build natif (Rust + WebKitGTK) et lancement. Binaire copié dans `~/.local/share/localdock/` (partages noexec).
 - `bash INSTALLER-RACCOURCI.sh` : raccourci Bureau vers `LANCER.sh` (natif).
