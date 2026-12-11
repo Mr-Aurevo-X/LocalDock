@@ -52,7 +52,7 @@ pub fn append(registry_path: &Path, kind: &str, detail: &str) -> Result<Vec<Hist
 }
 
 fn chrono_like_now() -> String {
-    // Local ISO-8601 without extra crate: YYYY-MM-DDTHH:MM:SS
+    // UTC ISO-8601 (YYYY-MM-DDTHH:MM:SSZ) without pulling in a date crate.
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap_or_default()
