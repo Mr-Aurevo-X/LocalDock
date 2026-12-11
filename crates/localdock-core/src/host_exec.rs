@@ -38,7 +38,7 @@ pub fn host_command(
             cmd.current_dir(dir);
         }
         cmd.envs(env.iter().cloned());
-        return cmd;
+        cmd
     }
 
     #[cfg(target_os = "linux")]
@@ -93,6 +93,7 @@ fn is_sandbox_path(path: &Path) -> bool {
     path == Path::new("/app") || path.starts_with("/app/")
 }
 
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 fn is_safe_env_key(key: &str) -> bool {
     let mut chars = key.chars();
     let Some(first) = chars.next() else {

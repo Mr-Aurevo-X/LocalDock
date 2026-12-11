@@ -37,7 +37,7 @@ pub fn unwrap_node_script(
     command: &str,
     args: &[String],
 ) -> Option<(String, Vec<String>)> {
-    if !PACKAGE_RUNNERS.iter().any(|runner| *runner == command) {
+    if !PACKAGE_RUNNERS.contains(&command) {
         return None;
     }
     if args.first().map(String::as_str) != Some("run") {

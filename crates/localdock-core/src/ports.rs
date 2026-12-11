@@ -106,6 +106,7 @@ fn is_resolved_stub(addr: IpAddr) -> bool {
     }
 }
 
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 fn parse_host_proc_details(text: &str) -> (ProcessDetails, Option<u64>, Option<u64>) {
     let mut details = ProcessDetails::default();
     let mut btime = None;

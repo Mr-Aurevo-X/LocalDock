@@ -4,6 +4,7 @@ mod github_latest;
 mod history;
 mod suite_settings;
 
+#[cfg(not(windows))]
 use localdock_core::host_exec;
 use localdock_core::path_guard::{assert_under_roots, display_path};
 use localdock_core::ports::{self, AppHint, PortRow};
@@ -554,12 +555,12 @@ fn pick_folder() -> CommandResult<Option<String>> {
     #[cfg(windows)]
     {
         let picked = rfd::FileDialog::new().set_title("LocalDock").pick_folder();
-        return Ok(picked.map(|path| display_path(&path)));
+        Ok(picked.map(|path| display_path(&path)))
     }
 
     #[cfg(target_os = "linux")]
     {
-        return pick_folder_linux();
+        pick_folder_linux()
     }
 
     #[cfg(not(any(windows, target_os = "linux")))]
@@ -603,6 +604,7 @@ fn pick_folder_linux() -> CommandResult<Option<String>> {
     Err("aucun sélecteur de dossier (installe kdialog ou zenity)".into())
 }
 
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 fn folder_path_from_dialog_stdout(stdout: &[u8]) -> Option<String> {
     let path = String::from_utf8_lossy(stdout).trim().to_string();
     if path.is_empty() {
@@ -622,7 +624,7 @@ fn config_path() -> CommandResult<PathBuf> {
     {
         let appdata =
             std::env::var_os("APPDATA").ok_or_else(|| "%APPDATA% is not set".to_string())?;
-        return Ok(PathBuf::from(appdata).join("LocalDock").join("apps.json"));
+        Ok(PathBuf::from(appdata).join("LocalDock").join("apps.json"))
     }
 
     #[cfg(target_os = "linux")]
@@ -633,10 +635,10 @@ fn config_path() -> CommandResult<PathBuf> {
                 .join("apps.json"));
         }
         let home = std::env::var_os("HOME").ok_or_else(|| "$HOME is not set".to_string())?;
-        return Ok(PathBuf::from(home)
+        Ok(PathBuf::from(home)
             .join(".config")
             .join("LocalDock")
-            .join("apps.json"));
+            .join("apps.json"))
     }
 
     #[cfg(not(any(windows, target_os = "linux")))]

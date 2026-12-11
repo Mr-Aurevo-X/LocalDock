@@ -30,6 +30,7 @@ pub fn process_exe_names() -> HashMap<u32, String> {
     platform::process_exe_names()
 }
 
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 pub(crate) fn parse_ps_eo_line(line: &str) -> Option<(u32, u32, String)> {
     let mut parts = line.split_whitespace();
     let pid = parts.next()?.parse().ok()?;
