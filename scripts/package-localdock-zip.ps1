@@ -22,8 +22,10 @@ if (-not $OutDir) {
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
 . (Join-Path $PSScriptRoot "release-rustflags.ps1")
-Write-Host "== cargo build --release -p localdock =="
-& cargo build --release -p localdock
+# Same build as `cargo tauri build`: without custom-protocol Tauri compiles its dev
+# context, which embeds the absolute path of src-tauri.
+Write-Host "== cargo build --release -p localdock --features tauri/custom-protocol =="
+& cargo build --release -p localdock --features tauri/custom-protocol
 if ($LASTEXITCODE -ne 0) {
   throw "cargo build --release failed"
 }
