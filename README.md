@@ -27,7 +27,6 @@ On Linux, use [Hub Dev](https://github.com/Mr-Aurevo-X/Hub-Dev-Linux) instead.
 Get the latest version from [Releases](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest):
 
 - **`LocalDock_<version>_x64-setup.exe`**: the installer. It installs for the current user, without administrator rights, and adds a Start menu shortcut. Uninstall it from Windows Settings › Apps. To update, run the newer installer: your registered apps are kept.
-- **`LocalDock.zip`**: the portable version. Unzip it anywhere and run `Lancer.cmd` (or `localdock.exe`).
 
 Check the download against the SHA-256 published with the release:
 
@@ -39,7 +38,7 @@ Get-FileHash .\LocalDock_0.2.0_x64-setup.exe -Algorithm SHA256
 sha256sum LocalDock_0.2.0_x64-setup.exe
 ```
 
-The binaries are not Authenticode-signed, so Windows SmartScreen may warn about an unknown publisher: choose "More info" › "Run anyway", or build LocalDock from source. LocalDock needs the Microsoft Edge WebView2 runtime, which Windows 10 and 11 normally include; the installer fetches it if it is missing.
+The installer is not Authenticode-signed, so Windows SmartScreen may warn about an unknown publisher: choose "More info" › "Run anyway", or build LocalDock from source. LocalDock needs the Microsoft Edge WebView2 runtime, which Windows 10 and 11 normally include; the installer fetches it if it is missing.
 
 Requirements: Windows 10 or 11, 64-bit.
 
