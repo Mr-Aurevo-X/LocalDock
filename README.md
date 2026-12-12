@@ -64,13 +64,11 @@ Installer (NSIS) and portable zip:
 
 ```powershell
 cargo install tauri-cli --version "^2" --locked
-cd src-tauri
-cargo tauri build
-cd ..
+.\scripts\build-installer.ps1
 .\scripts\package-localdock-zip.ps1
 ```
 
-The installer lands in `target\release\bundle\nsis\`, the zip in `_artifacts\`. More: [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md), [RELEASES.md](RELEASES.md), [ISOLATION.md](ISOLATION.md), [docs/QA-SMOKE.md](docs/QA-SMOKE.md).
+The installer lands in `target\release\bundle\nsis\`, the zip in `_artifacts\`. Both scripts remap source paths (`scripts\release-rustflags.ps1`) so the binaries carry no path from your user profile or checkout. More: [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md), [RELEASES.md](RELEASES.md), [ISOLATION.md](ISOLATION.md), [docs/QA-SMOKE.md](docs/QA-SMOKE.md).
 
 ## Support the project
 

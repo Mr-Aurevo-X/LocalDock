@@ -21,6 +21,7 @@ if (-not $OutDir) {
 }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
+. (Join-Path $PSScriptRoot "release-rustflags.ps1")
 Write-Host "== cargo build --release -p localdock =="
 & cargo build --release -p localdock
 if ($LASTEXITCODE -ne 0) {
