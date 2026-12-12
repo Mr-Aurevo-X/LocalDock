@@ -1,5 +1,7 @@
 # LocalDock
 
+> **Beta.** LocalDock is in beta: it works, but expect rough edges. Please report problems in the [issues](https://github.com/Mr-Aurevo-X/LocalDock/issues).
+
 A local-only launcher for the dev servers on your Windows PC: register your projects, start and stop them, and see every port that is open on loopback.
 
 [![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/LocalDock?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest)
