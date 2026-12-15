@@ -56,4 +56,4 @@ sécurité : voir `SECURITY.md` (signalement privé).
 
 ## 7. Droit applicable
 
-Droit français, sous réserve des règles impératives de protection du consommateur de votre pays.
+Droit belge, sous réserve des règles impératives de protection du consommateur de votre pays.
