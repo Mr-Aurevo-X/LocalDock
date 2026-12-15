@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1
+
+- About and the shared interface files carry the GPL notice; the window resize edges no longer get in the way of the window buttons, and dialogs are centred.
+- French: the registry buttons read « Retirer » (remove from the list, the file stays) and « Ajouter »; « Boucle locale uniquement ».
+- English: the legal tabs read "Legal notice" and "Notices"; "New version {ver} available".
+- Legal: the in-app terms now say they are governed by Belgian law, like `TERMS.md`.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 0.2.0
 
 - License changed to GPL-3.0-or-later. Versions 0.1.6 and earlier stay under the PolyForm Noncommercial License 1.0.0.
