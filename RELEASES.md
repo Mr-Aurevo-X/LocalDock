@@ -10,8 +10,20 @@ Each release carries:
 |:--|:--|
 | `LocalDock_<version>_x64-setup.exe` | **Recommended.** NSIS installer: per-user install (no admin), Start-menu shortcut, uninstaller. |
 | `LocalDock.zip` | Portable build of the same version: extract anywhere and run `localdock.exe`. |
+| `SHA256SUMS.txt` | The SHA-256 checksum of every other file of the release. |
 
 Updates are never downloaded by the app: when the optional version check finds a newer release, it only offers to open the release page.
+
+## Checking a download
+
+Compare the installer's checksum with its line in `SHA256SUMS.txt`:
+
+```powershell
+Get-FileHash .\<installer>.exe -Algorithm SHA256
+```
+
+The two values must match. If they do not, delete the file and download it again from the release
+page.
 
 ## Stable
 

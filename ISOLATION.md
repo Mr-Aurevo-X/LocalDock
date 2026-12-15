@@ -6,7 +6,7 @@ A Linux Docker image cannot run it. Isolation means a **frozen Windows runtime**
 
 ## 1. Keep a known-good installer
 
-Each GitHub Release ships `LocalDock_<version>_x64-setup.exe` (NSIS, per-user install). Keep the installer of a version that works for you: reinstalling it restores that exact build. Preferences live outside the install folder and survive reinstalls.
+Each GitHub Release ships `LocalDock_<version>_x64-setup.exe` (NSIS, per-user install). Keep the installer of a version that works for you: reinstalling it restores that exact build. Preferences live outside the install folder and survive reinstalls. The release also ships `SHA256SUMS.txt`: keep it with the installer to check the file before reinstalling (see `RELEASES.md`).
 
 ## 2. Windows Sandbox
 
@@ -38,4 +38,4 @@ The publisher does **not** guarantee future Windows builds. Keeping an installer
 
 ## 5. Windows SmartScreen ("potentially unsafe")
 
-Windows may flag the app as **potentially unsafe** or show "Windows protected your PC": official installers are **not Authenticode-signed** (no paid publisher code-signing certificate) and may lack Microsoft download reputation. That is a **SmartScreen reputation warning**, not an antivirus malware verdict. You can build from source if you prefer. See also `TERMS.md`.
+Windows may flag the app as **potentially unsafe** or show "Windows protected your PC": official installers are **not Authenticode-signed** (no paid publisher code-signing certificate) and may lack Microsoft download reputation. That is a **SmartScreen reputation warning**, not an antivirus malware verdict. You can build from source if you prefer. Check the installer against `SHA256SUMS.txt` from the same release. See also `TERMS.md`.
