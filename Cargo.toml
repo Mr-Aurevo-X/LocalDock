@@ -6,4 +6,4 @@ members = ["crates/localdock-core", "src-tauri"]
 authors = ["Mr-Aurevo-X"]
 edition = "2021"
 license = "GPL-3.0-or-later"
-version = "0.2.1"
+version = "0.2.2"
