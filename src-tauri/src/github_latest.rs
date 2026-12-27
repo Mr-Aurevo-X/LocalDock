@@ -9,6 +9,11 @@ const LATEST_API: &str = "https://api.github.com/repos/Mr-Aurevo-X/LocalDock/rel
 pub const RELEASES_PAGE: &str = "https://github.com/Mr-Aurevo-X/LocalDock/releases/latest";
 pub const REPO_PAGE: &str = "https://github.com/Mr-Aurevo-X/LocalDock";
 
+/// Owners accepted for a release page. The repositories are moving from Mr-Aurevo-X to MrAurevo:
+/// GitHub redirects the old address, and `html_url` then names the new owner. Exact names only,
+/// compared in lower case.
+const RELEASE_OWNERS: [&str; 2] = ["mr-aurevo-x", "mraurevo"];
+
 #[cfg(windows)]
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
@@ -68,7 +73,7 @@ pub(crate) fn parse_latest_body(body: &str, local: &str) -> Result<LatestCheck, 
     let html = value
         .get("html_url")
         .and_then(|v| v.as_str())
-        .filter(|url| url.starts_with("https://github.com/Mr-Aurevo-X/LocalDock"))
+        .filter(|url| is_release_url(url))
         .unwrap_or(RELEASES_PAGE)
         .to_string();
     let remote = normalize_version(&tag);
@@ -97,24 +102,7 @@ fn no_remote_release(local: String) -> LatestCheck {
 }
 
 fn fetch_latest_json() -> Result<String, String> {
-    let mut cmd = host_exec::host_command(
-        curl_bin(),
-        &[
-            "-sS".into(),
-            "--max-time".into(),
-            "8".into(),
-            "-H".into(),
-            "Accept: application/vnd.github+json".into(),
-            "-H".into(),
-            format!(
-                "User-Agent: LocalDock/{} (+{REPO_PAGE})",
-                env!("CARGO_PKG_VERSION")
-            ),
-            LATEST_API.into(),
-        ],
-        None,
-        &[],
-    );
+    let mut cmd = host_exec::host_command(curl_bin(), &curl_args(), None, &[]);
 
     #[cfg(windows)]
     {
@@ -147,12 +135,46 @@ fn curl_bin() -> &'static str {
     }
 }
 
+/// `https://github.com/<accepted owner>/LocalDock/releases…`, nothing else.
+fn is_release_url(url: &str) -> bool {
+    let Some(rest) = url.strip_prefix("https://github.com/") else {
+        return false;
+    };
+    let path = rest.split(['?', '#']).next().unwrap_or("");
+    let mut parts = path.split('/');
+    let owner = parts.next().unwrap_or("").to_ascii_lowercase();
+    RELEASE_OWNERS.contains(&owner.as_str())
+        && parts.next() == Some("LocalDock")
+        && parts.next() == Some("releases")
+        && !parts.any(|part| part == "..")
+}
+
+/// A moved repository answers 301 towards `/repositories/<id>/…`: without `--location`, curl
+/// hands over the "Moved Permanently" body, which reads as "no release".
+fn curl_args() -> Vec<String> {
+    vec![
+        "-sS".into(),
+        "--location".into(),
+        "--proto-redir".into(),
+        "=https".into(),
+        "--max-redirs".into(),
+        "3".into(),
+        "--max-time".into(),
+        "8".into(),
+        "-H".into(),
+        "Accept: application/vnd.github+json".into(),
+        "-H".into(),
+        format!(
+            "User-Agent: LocalDock/{} (+{REPO_PAGE})",
+            env!("CARGO_PKG_VERSION")
+        ),
+        LATEST_API.into(),
+    ]
+}
+
 pub fn allowlisted_release_url(url: &str) -> Result<String, String> {
     let url = url.trim();
-    if url == RELEASES_PAGE
-        || url == REPO_PAGE
-        || url.starts_with("https://github.com/Mr-Aurevo-X/LocalDock/releases")
-    {
+    if url == REPO_PAGE || is_release_url(url) {
         return Ok(url.to_string());
     }
     Err("only the LocalDock GitHub repo / releases URLs are allowed".to_string())
@@ -179,5 +201,42 @@ mod tests {
         .unwrap();
         assert!(info.newer);
         assert_eq!(info.remote, "v0.2.0");
+    }
+
+    #[test]
+    fn a_release_moved_to_the_new_owner_keeps_its_page() {
+        let page = "https://github.com/MrAurevo/LocalDock/releases/tag/v9.0.0";
+        let body = format!(r#"{{"tag_name":"v9.0.0","html_url":"{page}"}}"#);
+        let info = parse_latest_body(&body, "0.1.0").unwrap();
+        assert!(info.newer);
+        assert_eq!(info.html_url, page);
+        assert!(allowlisted_release_url(page).is_ok());
+        assert!(allowlisted_release_url(RELEASES_PAGE).is_ok());
+        assert!(allowlisted_release_url(REPO_PAGE).is_ok());
+    }
+
+    #[test]
+    fn other_owners_hosts_and_repos_are_refused() {
+        for bad in [
+            "https://github.com/mraurevo-x/LocalDock/releases/tag/v9.0.0",
+            "https://github.com/mr-aurevo/LocalDock/releases/tag/v9.0.0",
+            "https://github.com/evil/MrAurevo/LocalDock/releases/tag/v9.0.0",
+            "https://github.com.evil.example/MrAurevo/LocalDock/releases/tag/v9.0.0",
+            "http://github.com/MrAurevo/LocalDock/releases/tag/v9.0.0",
+            "https://github.com/MrAurevo/LocalDock-evil/releases/tag/v9.0.0",
+            "https://github.com/MrAurevo/Other/releases/tag/v9.0.0",
+            "https://github.com/MrAurevo/LocalDock/releases/../../../evil",
+            "https://github.com/MrAurevo/LocalDock",
+        ] {
+            assert!(allowlisted_release_url(bad).is_err(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn curl_follows_a_moved_repository_over_https_only() {
+        let args = curl_args();
+        assert!(args.iter().any(|arg| arg == "--location"));
+        let at = args.iter().position(|arg| arg == "--proto-redir").unwrap();
+        assert_eq!(args[at + 1], "=https");
     }
 }
