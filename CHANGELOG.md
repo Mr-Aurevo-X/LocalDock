@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.4
+
+- **Updates: this version is needed to keep seeing new versions after the project moves to its new GitHub home, MrAurevo.**
+  The update check now follows GitHub's redirect to the new address; earlier versions do not, and will no longer report
+  new versions after the move. Release pages are accepted from both addresses.
+- The title bar shows the app name and version.
+- The author's name is now shown as Mr-Aurevo.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 0.2.3
 
 - New app icon.
