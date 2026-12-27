@@ -17,7 +17,7 @@
 </head>
   <body class="theme-void-glow frameless" data-tool-title="LocalDock" data-tool-subtitle="">
     <header class="tool-titlebar" id="toolTitlebar">
-      <div class="tool-title" id="toolTitleText" data-tauri-drag-region>LocalDock</div>
+      <div class="tool-title" id="toolTitleText" data-tauri-drag-region>LocalDock<span class="hub-tool-version" id="hubVersion" data-tauri-drag-region></span></div>
       <div class="win-controls text" role="group" data-i18n-aria="winControlsAria" aria-label="Fenêtre">
         <button type="button" class="win-btn" id="toolWinMin" data-i18n-title="winMin" data-i18n-aria="winMin" title="Réduire" aria-label="Réduire">min</button>
         <button type="button" class="win-btn" id="toolWinMax" data-i18n-title="winMax" data-i18n-aria="winMax" title="Agrandir" aria-label="Agrandir">max</button>
@@ -153,7 +153,7 @@
           </div>
         </div>
         <button type="button" class="about-btn" id="btnAbout" data-i18n="aboutBtn">À propos</button>
-        <p class="copyright" data-i18n="aboutCopyright">Copyright © 2026 Mr-Aurevo-X — licence GPL-3.0-or-later</p>
+        <p class="copyright" data-i18n="aboutCopyright">Copyright © 2026 Mr-Aurevo — licence GPL-3.0-or-later</p>
       </footer>
 
       <p id="message" class="message" role="status"></p>
@@ -163,7 +163,7 @@
       <form method="dialog" class="about-card">
         <h3 data-i18n="aboutTitle">À propos — LocalDock</h3>
         <p data-i18n="aboutIntro">
-          Lanceur local-only pour serveurs de dev en loopback (Mr-Aurevo-X). Gratuit, sans compte. Pas de portail HTTP.
+          Lanceur local-only pour serveurs de dev en loopback (Mr-Aurevo). Gratuit, sans compte. Pas de portail HTTP.
         </p>
         <ul class="legal-strip">
           <li data-i18n="aboutLegalLocal">100 % local-first — pas de télémétrie</li>
@@ -196,7 +196,7 @@
         <div class="about-paths" id="aboutPaths" data-i18n-aria="aboutPathsAria" aria-label="Chemins locaux">
           <p class="about-repo-label" data-i18n="aboutPathsTitle">Chemins locaux (désinstall / ménage)</p>
           <p class="about-note" data-i18n="aboutPathsIntro">
-            Identifie clairement quoi supprimer. Les préférences Mr-Aurevo-X sont partagées entre apps.
+            Identifie clairement quoi supprimer. Les préférences Mr-Aurevo sont partagées entre apps.
           </p>
           <div class="about-paths-list" id="aboutPathsList"></div>
           <p class="about-note" id="aboutPathCopyHint" hidden data-i18n="aboutCopiedPath">Chemin copié.</p>
@@ -208,7 +208,7 @@
           <button type="button" class="btn ghost" data-legal="notices" data-i18n="aboutLegalNotices">Notices</button>
         </div>
         <pre class="about-legal-body" id="aboutLegalBody" hidden></pre>
-        <p class="copyright" data-i18n="aboutCopyright">Copyright © 2026 Mr-Aurevo-X — licence GPL-3.0-or-later</p>
+        <p class="copyright" data-i18n="aboutCopyright">Copyright © 2026 Mr-Aurevo — licence GPL-3.0-or-later</p>
         <p class="about-note" data-i18n="aboutRedistrib">
           Logiciel libre : vous pouvez l’utiliser, le modifier et le partager selon la GPL. Fourni en l’état, sans garantie.
         </p>

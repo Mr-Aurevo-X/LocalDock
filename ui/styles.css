@@ -575,3 +575,12 @@ h2 {
     flex-direction: column;
   }
 }
+
+/* Version next to the app name in the title bar. */
+.tool-titlebar .hub-tool-version {
+  margin-left: 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--muted, #8b94a6);
+}

@@ -1,9 +1,9 @@
 # Confidentialité — LocalDock
 
-Éditeur : Mr-Aurevo-X · Produit : LocalDock
+Éditeur : Mr-Aurevo · Produit : LocalDock
 
 LocalDock fonctionne sur votre PC. Pas de compte, pas d’analytics, pas de télémétrie, pas de
-rapport de plantage. L’éditeur (Mr-Aurevo-X) n’exploite aucun serveur et ne reçoit aucune donnée
+rapport de plantage. L’éditeur (Mr-Aurevo) n’exploite aucun serveur et ne reçoit aucune donnée
 de l’app.
 
 ## 1. Connexions réseau faites par LocalDock
@@ -44,7 +44,7 @@ La fenêtre des dons crypto copie seulement une adresse dans le presse-papiers. 
 | `%APPDATA%\LocalDock\apps.json` | Dossiers racines de confiance et apps enregistrées (nom, dossier, commande, arguments, port préféré) |
 | `%APPDATA%\LocalDock\history.json` | Les 80 dernières actions locales (ajout de racine, scan, enregistrement, démarrage, arrêt, kill, retrait) avec l’heure et le nom, dossier ou port |
 | `%APPDATA%\LocalDock\apps.json.invalid-<heure>` | Seulement si un registre est refusé au démarrage : le fichier refusé, mis de côté |
-| `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` | Langue et choix de vérification des versions, partagé avec les autres apps Mr-Aurevo-X |
+| `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` | Langue et choix de vérification des versions, partagé avec les autres apps Mr-Aurevo |
 | `%LOCALAPPDATA%\dev.localdock.app\` | Données du navigateur WebView2 (cache) créées par Windows pour l’interface |
 | `%LOCALAPPDATA%\LocalDock\` | Le programme installé (version installeur) |
 
@@ -54,7 +54,7 @@ Les chemins du registre et de l’historique sont aussi affichés dans À propos
 
 1. Désinstallez LocalDock depuis Paramètres Windows → Applications (ou supprimez le dossier portable).
 2. Supprimez `%APPDATA%\LocalDock\` et `%LOCALAPPDATA%\dev.localdock.app\`.
-3. Supprimez `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` si aucune autre app Mr-Aurevo-X ne l’utilise.
+3. Supprimez `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` si aucune autre app Mr-Aurevo ne l’utilise.
 
 L’éditeur ne détient aucune donnée sur vous : il n’y a rien à demander ni à effacer de son côté.
 

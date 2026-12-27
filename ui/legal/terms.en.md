@@ -1,6 +1,6 @@
 # Terms of use — LocalDock
 
-Publisher: Mr-Aurevo-X · Product: LocalDock
+Publisher: Mr-Aurevo · Product: LocalDock
 
 These terms describe how LocalDock is provided. They do not restrict the rights the license
 gives you.
@@ -16,13 +16,13 @@ Source code: <https://github.com/Mr-Aurevo-X/LocalDock>.
 Official builds: the GitHub Releases of that repository. Releases published before version
 0.2.0 remain under their original license (PolyForm Noncommercial 1.0.0).
 
-The names "Mr-Aurevo-X" and "LocalDock" and the app icons are covered by `TRADEMARK.md`.
+The names "Mr-Aurevo" and "LocalDock" and the app icons are covered by `TRADEMARK.md`.
 
 ## 2. No warranty
 
 LocalDock is provided **as is, without warranty** of any kind, to the extent permitted by
 applicable law (sections 15 and 16 of the GPL). You are responsible for how you run, configure
-and isolate it, and for the apps you start with it. Mr-Aurevo-X is not responsible for modified
+and isolate it, and for the apps you start with it. Mr-Aurevo is not responsible for modified
 versions distributed by others.
 
 ## 3. No updates guaranteed

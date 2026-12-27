@@ -26,7 +26,7 @@
     "active": true,
     "targets": ["nsis"],
     "publisher": "Mr-Aurevo-X",
-    "copyright": "Copyright (C) 2026 Mr-Aurevo-X",
+    "copyright": "Copyright (C) 2026 Mr-Aurevo",
     "license": "GPL-3.0-or-later",
     "licenseFile": "../LICENSE",
     "resources": {

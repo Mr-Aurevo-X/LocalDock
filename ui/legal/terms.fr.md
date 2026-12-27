@@ -1,6 +1,6 @@
 # Conditions d’utilisation — LocalDock
 
-Éditeur : Mr-Aurevo-X · Produit : LocalDock
+Éditeur : Mr-Aurevo · Produit : LocalDock
 
 Ces conditions décrivent comment LocalDock est fourni. Elles ne restreignent pas les droits que
 donne la licence. (Traduction : en cas de doute, la version anglaise TERMS.md et le texte anglais
@@ -17,13 +17,13 @@ Code source : <https://github.com/Mr-Aurevo-X/LocalDock>.
 Versions officielles : les Releases GitHub de ce dépôt. Les versions publiées avant la 0.2.0
 restent sous leur licence d’origine (PolyForm Noncommercial 1.0.0).
 
-Les noms « Mr-Aurevo-X » et « LocalDock » et les icônes de l’app relèvent de `TRADEMARK.md`.
+Les noms « Mr-Aurevo » et « LocalDock » et les icônes de l’app relèvent de `TRADEMARK.md`.
 
 ## 2. Aucune garantie
 
 LocalDock est fourni **en l’état, sans garantie** d’aucune sorte, dans la mesure permise par la
 loi (articles 15 et 16 de la GPL). Vous êtes responsable de la façon dont vous l’exécutez, le
-configurez et l’isolez, ainsi que des apps que vous lancez avec. Mr-Aurevo-X n’est pas
+configurez et l’isolez, ainsi que des apps que vous lancez avec. Mr-Aurevo n’est pas
 responsable des versions modifiées distribuées par d’autres.
 
 ## 3. Aucune mise à jour garantie

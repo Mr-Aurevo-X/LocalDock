@@ -744,6 +744,8 @@ async function init() {
     ]);
     state.settings = settings || state.settings;
     state.version = version || state.version;
+    const titleVersion = document.getElementById("hubVersion");
+    if (titleVersion && version) titleVersion.textContent = String(version).replace(/^v/i, "");
     state.aboutPaths = paths || [];
     if (els.chkGithubUpdates) {
       els.chkGithubUpdates.checked = state.settings.checkGithubUpdates !== false;

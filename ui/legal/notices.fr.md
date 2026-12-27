@@ -1,6 +1,6 @@
 Licences / notices — LocalDock
 
-LocalDock — Copyright (C) 2026 Mr-Aurevo-X
+LocalDock — Copyright (C) 2026 Mr-Aurevo
 Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier selon les termes de la GNU General Public License publiée par la Free Software Foundation, version 3 ou (à votre choix) toute version ultérieure.
 
 Ce programme est distribué dans l’espoir qu’il sera utile, mais SANS AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou d’ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU General Public License pour plus de détails. (Résumé non officiel : seul le texte anglais de la licence fait foi.)

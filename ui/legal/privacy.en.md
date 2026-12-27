@@ -1,9 +1,9 @@
 # Privacy — LocalDock
 
-Publisher: Mr-Aurevo-X · Product: LocalDock
+Publisher: Mr-Aurevo · Product: LocalDock
 
 LocalDock runs on your PC. It has no account, no analytics, no telemetry and no crash
-reporting. The publisher (Mr-Aurevo-X) runs no server and receives no data from the app.
+reporting. The publisher (Mr-Aurevo) runs no server and receives no data from the app.
 
 ## 1. Network connections made by LocalDock
 
@@ -42,7 +42,7 @@ The crypto tips window only copies an address to your clipboard. Nothing is sent
 | `%APPDATA%\LocalDock\apps.json` | Trusted root folders and registered apps (name, folder, command, arguments, preferred port) |
 | `%APPDATA%\LocalDock\history.json` | The last 80 local actions (add root, scan, register, start, stop, kill, remove) with time and app name, folder or port |
 | `%APPDATA%\LocalDock\apps.json.invalid-<time>` | Only if a registry ever fails validation at startup: the refused file, kept aside |
-| `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` | Language and update-check choice, shared with other Mr-Aurevo-X apps |
+| `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` | Language and update-check choice, shared with other Mr-Aurevo apps |
 | `%LOCALAPPDATA%\dev.localdock.app\` | WebView2 browser data (cache) created by Windows for the interface |
 | `%LOCALAPPDATA%\LocalDock\` | The installed program (installer version) |
 
@@ -52,7 +52,7 @@ The registry and history paths are also shown in About → "Local paths".
 
 1. Uninstall LocalDock from Windows Settings → Apps (or delete the portable folder).
 2. Delete `%APPDATA%\LocalDock\` and `%LOCALAPPDATA%\dev.localdock.app\`.
-3. Delete `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` if no other Mr-Aurevo-X app uses it.
+3. Delete `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` if no other Mr-Aurevo app uses it.
 
 Because the publisher holds no data about you, there is nothing to request or erase on the
 publisher's side.
