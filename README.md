@@ -1,10 +1,10 @@
 # LocalDock
 
-> **Beta.** LocalDock is in beta: it works, but expect rough edges. Please report problems in the [issues](https://github.com/Mr-Aurevo-X/LocalDock/issues).
+> **Beta.** LocalDock is in beta: it works, but expect rough edges. Please report problems in the [issues](https://github.com/MrAurevo/LocalDock/issues).
 
 A local-only launcher for the dev servers on your Windows PC: register your projects, start and stop them, and see every port that is open on loopback.
 
-[![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/LocalDock?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/MrAurevo/LocalDock?style=flat-square&label=&color=e53935)](https://github.com/MrAurevo/LocalDock/releases/latest)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 ![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-informational?style=flat-square)
 
@@ -24,7 +24,7 @@ On Linux, use [Hub Dev](https://github.com/Mr-Aurevo-X/Hub-Dev-Linux) instead.
 
 ## Download
 
-Get the latest version from [Releases](https://github.com/Mr-Aurevo-X/LocalDock/releases/latest):
+Get the latest version from [Releases](https://github.com/MrAurevo/LocalDock/releases/latest):
 
 - **`LocalDock_<version>_x64-setup.exe`**: the installer. It installs for the current user, without administrator rights, and adds a Start menu shortcut. Uninstall it from Windows Settings › Apps. To update, run the newer installer: your registered apps are kept.
 
@@ -73,7 +73,7 @@ The installer lands in `target\release\bundle\nsis\`, the zip in `_artifacts\`. 
 
 ## Support the project
 
-If LocalDock saves you time, you can support the author: https://github.com/Mr-Aurevo-X#user-content-support. Donations are voluntary, not a license fee, and buy no support, update or right; see [TERMS.md](TERMS.md).
+If LocalDock saves you time, you can support the author: https://mraurevo.com/#support. Donations are voluntary, not a license fee, and buy no support, update or right; see [TERMS.md](TERMS.md).
 
 ## Security
 
@@ -93,4 +93,4 @@ LocalDock is provided as is, without warranty of any kind.
 
 ---
 
-https://mr-aurevo-x.github.io
+https://mraurevo.com
