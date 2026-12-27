@@ -86,6 +86,11 @@ impl ProcessManager {
             children.remove(app_id).ok_or(LocalDockError::NotRunning)?
         };
 
+        // `npm run dev` is only the launcher: ending it alone leaves the real server running.
+        #[cfg(windows)]
+        if child.try_wait()?.is_none() {
+            kill_tree(child.id());
+        }
         if child.try_wait()?.is_none() {
             child.kill()?;
         }
@@ -182,6 +187,34 @@ fn sorted_tree(root: u32) -> Vec<u32> {
     pids
 }
 
+#[cfg(windows)]
+fn kill_tree(pid: u32) {
+    let system_root = std::env::var("SystemRoot").unwrap_or_else(|_| r"C:\Windows".into());
+    let taskkill = PathBuf::from(system_root).join(r"System32\taskkill.exe");
+    let _ = std::process::Command::new(taskkill)
+        .args(["/PID", &pid.to_string(), "/T", "/F"])
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .creation_flags(CREATE_NO_WINDOW)
+        .status();
+}
+
+/// Docker Compose apps run inside Docker: ending `docker compose up` leaves the containers
+/// running, and their port belongs to Docker itself, which must never be killed.
+pub fn is_compose_app(app: &AppEntry) -> bool {
+    app.command == "docker" && app.args.first().is_some_and(|arg| arg == "compose")
+}
+
+pub fn compose_stop(app: &AppEntry) -> Result<(), LocalDockError> {
+    let args = ["compose".to_string(), "stop".to_string()];
+    let status = start_command(&app.command, &args, &app.cwd, &[])?.wait()?;
+    if status.success() {
+        Ok(())
+    } else {
+        Err(LocalDockError::StartFailed("err_composeStop".into()))
+    }
+}
+
 pub fn start_command(
     program: &str,
     args: &[String],
@@ -198,7 +231,12 @@ pub fn start_command_logged(
     env: &[(String, String)],
     log: Option<&Path>,
 ) -> Result<Child, LocalDockError> {
-    let resolved = resolve_program(program);
+    let in_project = cwd.join(program);
+    let resolved = if Path::new(program).components().count() > 1 && in_project.is_file() {
+        in_project
+    } else {
+        resolve_program(program)
+    };
     let resolved_text = resolved.to_string_lossy();
     let mut cmd = host_exec::host_command(&resolved_text, args, Some(cwd), env);
     cmd.stdin(Stdio::null());

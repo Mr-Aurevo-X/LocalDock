@@ -1,0 +1,11 @@
+﻿/*
+ * Copyright (C) 2026 Mr-Aurevo-X
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+@import url("../fonts/fonts.css");
+
+:root {
+  --font-ui: "Outfit", "Trebuchet MS", "Gill Sans", sans-serif;
+  --font-display: "Outfit", "Trebuchet MS", "Gill Sans", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
+}

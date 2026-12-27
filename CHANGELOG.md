@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+- **LocalDock is now called Hub Dev.** It is the same app: installing this version updates LocalDock and keeps your
+  registered apps. Its folders, installer file and repository keep the old name.
+- Same look as the other Mr-Aurevo apps: side bar, tabs, buttons, and the Outfit and JetBrains Mono fonts, now shipped
+  with the app.
+- New **Tools** tab: compare two texts, keep text snippets, format JSON, sort and check a `.env` file, indent and check
+  a Lua script.
+- Scan finds many more projects: FastAPI, Flask, Streamlit, Laravel, Rails, Docker Compose, Makefile and Bun, more
+  `package.json` scripts, and the project's own Python virtual environment. **Scan the whole PC** looks on every disk.
+- Scan no longer stops at the first unreadable folder or broken `package.json`.
+- Stop also ends the server started by `npm`, `pnpm` or `yarn`, not only the launcher.
+- Starting an app no longer depends on Git Bash being installed.
+- Ports held by Docker or WSL can no longer be killed from the app; Docker Compose projects are stopped through Docker.
+
 ## 0.2.4
 
 - **Updates: this version is needed to keep seeing new versions after the project moves to its new GitHub home, MrAurevo.**

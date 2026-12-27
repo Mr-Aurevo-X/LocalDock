@@ -47,8 +47,13 @@ def test_used_keys_exist_in_both_languages():
     keys = dict_keys((UI / "i18n.js").read_text("utf-8"), "DICT", "  ")
     html = (UI / "index.html").read_text("utf-8")
     used = set(re.findall(r'data-i18n(?:-aria|-placeholder|-title)?="(\w+)"', html))
-    app = (UI / "app.js").read_text("utf-8")
-    used |= set(re.findall(r'\bt\("(\w+)"', app))
+    for name in ("app.js", "tools-ui.js"):
+        used |= set(re.findall(r'\bt\("(\w+)"', (UI / name).read_text("utf-8")))
+    # Reports of the tools, and errors sent by the app, are translated from their key.
+    used |= set(re.findall(r'\bkey: "(\w+)"', (UI / "tools-ui.js").read_text("utf-8")))
+    used |= set(re.findall(r'\bproblem\("(\w+)"', (UI / "tools.js").read_text("utf-8")))
+    for path in [*UI.parent.glob("src-tauri/src/*.rs"), *UI.parent.glob("crates/*/src/*.rs")]:
+        used |= set(re.findall(r'"(err_\w+)', path.read_text("utf-8")))
     for lang in LANGS:
         missing = sorted(used - keys[lang])
         assert not missing, f"keys used but missing in {lang}: {missing}"

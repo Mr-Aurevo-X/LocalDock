@@ -6,4 +6,4 @@
   https://github.com/Mr-Aurevo-X/LocalDock/issues/new/choose
 - Security problem? Report it privately: see SECURITY.md.
 
-You are free to fork LocalDock under GPL-3.0-or-later (see LICENSE and TRADEMARK.md).
+You are free to fork Hub Dev under GPL-3.0-or-later (see LICENSE and TRADEMARK.md).

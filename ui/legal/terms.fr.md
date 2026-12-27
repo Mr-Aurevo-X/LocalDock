@@ -1,14 +1,14 @@
-# Conditions d’utilisation — LocalDock
+# Conditions d’utilisation — Hub Dev
 
-Éditeur : Mr-Aurevo · Produit : LocalDock
+Éditeur : Mr-Aurevo · Produit : Hub Dev
 
-Ces conditions décrivent comment LocalDock est fourni. Elles ne restreignent pas les droits que
+Ces conditions décrivent comment Hub Dev est fourni. Elles ne restreignent pas les droits que
 donne la licence. (Traduction : en cas de doute, la version anglaise TERMS.md et le texte anglais
 de la licence font foi.)
 
 ## 1. Licence
 
-LocalDock est un logiciel libre sous GNU General Public License, version 3 ou (à votre choix)
+Hub Dev est un logiciel libre sous GNU General Public License, version 3 ou (à votre choix)
 toute version ultérieure (`GPL-3.0-or-later`, fichier `LICENSE`). Vous pouvez l’utiliser pour
 tout usage, l’étudier, le modifier et le partager, modifié ou non, aux conditions de cette
 licence. Rien dans ces conditions ne limite ces droits.
@@ -17,24 +17,24 @@ Code source : <https://github.com/Mr-Aurevo-X/LocalDock>.
 Versions officielles : les Releases GitHub de ce dépôt. Les versions publiées avant la 0.2.0
 restent sous leur licence d’origine (PolyForm Noncommercial 1.0.0).
 
-Les noms « Mr-Aurevo » et « LocalDock » et les icônes de l’app relèvent de `TRADEMARK.md`.
+Les noms « Mr-Aurevo » et « Hub Dev » et les icônes de l’app relèvent de `TRADEMARK.md`.
 
 ## 2. Aucune garantie
 
-LocalDock est fourni **en l’état, sans garantie** d’aucune sorte, dans la mesure permise par la
+Hub Dev est fourni **en l’état, sans garantie** d’aucune sorte, dans la mesure permise par la
 loi (articles 15 et 16 de la GPL). Vous êtes responsable de la façon dont vous l’exécutez, le
 configurez et l’isolez, ainsi que des apps que vous lancez avec. Mr-Aurevo n’est pas
 responsable des versions modifiées distribuées par d’autres.
 
 ## 3. Aucune mise à jour garantie
 
-Aucune obligation de publier de futures versions, correctifs ou adaptations. LocalDock n’a pas de
+Aucune obligation de publier de futures versions, correctifs ou adaptations. Hub Dev n’a pas de
 mise à jour automatique : quand la vérification facultative trouve une version plus récente, elle
 propose seulement d’ouvrir la page de la release. Vous installez vous-même la nouvelle version.
 
 ## 4. Votre responsabilité
 
-LocalDock peut arrêter des processus (Arrêter, Tuer) et lancer les commandes que vous enregistrez.
+Hub Dev peut arrêter des processus (Arrêter, Tuer) et lancer les commandes que vous enregistrez.
 Il demande une confirmation avant d’arrêter un processus ; le choix reste le vôtre.
 
 Windows peut signaler l’app comme inconnue : les versions officielles ne sont pas signées. C’est

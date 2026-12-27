@@ -32,6 +32,20 @@ fn default_killable() -> bool {
     true
 }
 
+/// Processes that publish ports for others: killing them stops Docker or WSL altogether.
+pub fn is_shared_port_host(name: &str) -> bool {
+    let name = name.to_ascii_lowercase();
+    matches!(
+        name.trim_end_matches(".exe"),
+        "com.docker.backend"
+            | "com.docker.vpnkit"
+            | "vpnkit"
+            | "wslrelay"
+            | "dockerd"
+            | "docker-proxy"
+    )
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct WellKnownListener {
     pub name: &'static str,
@@ -241,6 +255,7 @@ fn path_mentioned(row: &PortRow, cwd: &std::path::Path) -> bool {
 }
 
 fn make_row(port: u16, pid: u32, details: ProcessDetails, addr: IpAddr) -> PortRow {
+    let killable = !is_shared_port_host(&details.name);
     PortRow {
         port,
         pid,
@@ -252,7 +267,7 @@ fn make_row(port: u16, pid: u32, details: ProcessDetails, addr: IpAddr) -> PortR
         cwd: details.cwd,
         app_name: String::new(),
         started_unix: details.started_unix,
-        killable: true,
+        killable,
     }
 }
 

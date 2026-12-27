@@ -6,6 +6,7 @@ const state = {
   registry: null,
   proposals: [],
   hasScanned: false,
+  diskScanning: false,
   ports: [],
   history: [],
   version: "0.1.0",
@@ -26,6 +27,9 @@ const els = {
   btnAbout: document.querySelector("#btnAbout"),
   btnBrowseRoot: document.querySelector("#btnBrowseRoot"),
   btnImportWin: document.querySelector("#btnImportWin"),
+  btnScanAll: document.querySelector("#btnScanAll"),
+  btnScanStop: document.querySelector("#btnScanStop"),
+  scanProgress: document.querySelector("#scanProgress"),
   btnCopyRepo: document.querySelector("#btnCopyRepo"),
   btnOpenRelease: document.querySelector("#btnOpenRelease"),
   btnUpdateLater: document.querySelector("#btnUpdateLater"),
@@ -80,8 +84,11 @@ function clear(node) {
 
 function tag(name, className, text) {
   const node = document.createElement(name);
+  if (name === "button") {
+    node.className = "btn";
+  }
   if (className) {
-    node.className = className;
+    node.className = name === "button" ? `btn ${className}` : className;
   }
   if (text !== undefined) {
     node.textContent = text;
@@ -89,12 +96,18 @@ function tag(name, className, text) {
   return node;
 }
 
+/** The app reports known errors as `err_key` or `err_key|name`; the rest is shown as is. */
+function errorText(error) {
+  const message = error?.message || String(error);
+  const known = /^(err_\w+)(?:\|(.*))?$/.exec(message);
+  return known ? t(known[1], { name: known[2] || "" }) : message;
+}
+
 async function call(command, args = {}) {
   try {
     return await requireInvoke()(command, args);
   } catch (error) {
-    const message = error?.message || String(error);
-    setMessage(message, "error", true);
+    setMessage(errorText(error), "error", true);
     throw error;
   }
 }
@@ -176,7 +189,7 @@ function showTab(tab) {
   });
   document.querySelectorAll("#tabSwitch [data-tab]").forEach((btn) => {
     const active = btn.getAttribute("data-tab") === tab;
-    btn.classList.toggle("is-active", active);
+    btn.classList.toggle("active", active);
     btn.setAttribute("aria-selected", active ? "true" : "false");
   });
   if (tab === "history") {
@@ -321,6 +334,9 @@ function renderPorts() {
       const kill = tag("button", "danger", t("kill"));
       kill.type = "button";
       kill.disabled = !port.pid || port.killable === false;
+      if (port.killable === false) {
+        kill.title = t("err_sharedPort");
+      }
       kill.addEventListener("click", () => killPort(port));
       actions.append(kill);
       card.append(actions);
@@ -419,16 +435,25 @@ function lanExposuresForApp(app) {
   return state.ports.filter((port) => pids.has(port.pid) && !port.is_loopback);
 }
 
+function pathKey(path) {
+  return String(path || "")
+    .replace(/[\\/]+/g, "/")
+    .replace(/\/$/, "")
+    .toLowerCase();
+}
+
 function renderProposals() {
   clear(els.scanResults);
-  if (state.proposals.length === 0) {
+  const registered = new Set((state.registry?.apps || []).map((app) => pathKey(app.cwd)));
+  const proposals = state.proposals.filter((proposal) => !registered.has(pathKey(proposal.cwd)));
+  if (proposals.length === 0) {
     if (state.hasScanned) {
       els.scanResults.append(tag("p", "meta", t("noProposals")));
     }
     return;
   }
 
-  for (const proposal of state.proposals) {
+  for (const proposal of proposals) {
     const card = tag("article", "card");
     card.append(tag("h3", "", proposal.name));
     card.append(tag("div", "meta", proposal.cwd));
@@ -455,6 +480,9 @@ function pathMeta(id) {
   if (id === "history") {
     return { label: t("aboutPathHistory"), hint: t("aboutPathHistoryHint") };
   }
+  if (id === "snippets") {
+    return { label: t("aboutPathSnippets"), hint: t("aboutPathSnippetsHint") };
+  }
   return { label: t("aboutPathSettings"), hint: t("aboutPathSettingsHint") };
 }
 
@@ -473,7 +501,7 @@ function renderAboutPaths() {
     input.readOnly = true;
     input.value = entry.path;
     row.append(input);
-    const copy = tag("button", "btn accent", t("aboutCopy"));
+    const copy = tag("button", "accent", t("aboutCopy"));
     copy.type = "button";
     copy.addEventListener("click", () => copyText(entry.path, els.aboutPathCopyHint));
     row.append(copy);
@@ -498,7 +526,7 @@ async function loadLegal(doc) {
   try {
     const res = await fetch(file, { cache: "no-store" });
     let text = res.ok ? await res.text() : t("aboutLegalLoadFail", { file });
-    text = text.replace(/\{\{PRODUCT\}\}/g, "LocalDock");
+    text = text.replace(/\{\{PRODUCT\}\}/g, "Hub Dev");
     els.aboutLegalBody.hidden = false;
     els.aboutLegalBody.textContent = text;
   } catch {
@@ -566,7 +594,45 @@ async function scanRoot(root) {
   setMessage(t("scanDone", { n: state.proposals.length }), "ok");
 }
 
+async function scanAllDisks() {
+  state.diskScanning = true;
+  renderDiskScan();
+  const timer = window.setInterval(async () => {
+    try {
+      const progress = await requireInvoke()("disk_scan_progress");
+      if (state.diskScanning) {
+        renderDiskScan(progress);
+      }
+    } catch (_) {
+      /* the scan itself reports its errors */
+    }
+  }, 400);
+  try {
+    state.proposals = await call("scan_all_disks");
+    state.hasScanned = true;
+    renderProposals();
+    setMessage(t("scanDone", { n: state.proposals.length }), "ok");
+  } finally {
+    window.clearInterval(timer);
+    state.diskScanning = false;
+    renderDiskScan();
+  }
+}
+
+function renderDiskScan(progress = { folders: 0, found: 0 }) {
+  els.btnScanAll.disabled = state.diskScanning;
+  els.btnScanStop.hidden = !state.diskScanning;
+  els.scanProgress.textContent = state.diskScanning
+    ? t("scanProgress", { folders: progress.folders.toLocaleString(currentLang), found: progress.found })
+    : "";
+}
+
 async function registerProposal(proposal) {
+  // Only apps under a trusted folder can be registered: adding one trusts its folder.
+  const cwd = `${pathKey(proposal.cwd)}/`;
+  if (!(state.registry?.allowed_roots || []).some((root) => cwd.startsWith(`${pathKey(root)}/`))) {
+    state.registry = await call("add_root", { path: proposal.cwd });
+  }
   state.registry = await call("register_app", {
     input: {
       ...proposal,
@@ -574,6 +640,8 @@ async function registerProposal(proposal) {
     },
   });
   renderRegistry();
+  renderHomeKpis();
+  renderProposals();
   setMessage(t("registered", { name: proposal.name }), "ok");
 }
 
@@ -596,6 +664,7 @@ async function removeApp(app) {
   }
   state.registry = await call("remove_app", { id: app.id });
   renderRegistry();
+  renderProposals();
   renderHomeKpis();
   setMessage(t("appRemoved", { name: app.name }), "ok");
 }
@@ -629,6 +698,7 @@ async function applyLanguage(lang, persist) {
   renderProposals();
   renderHomeKpis();
   renderHistory();
+  renderTools();
   if (persist) {
     state.settings = await call("set_suite_language", { lang });
   }
@@ -724,6 +794,12 @@ function wireUi() {
   els.btnBrowseRoot?.addEventListener("click", browseRoot);
   els.btnImportWin?.addEventListener("click", () => {
     importWindowsLocals().catch(() => {});
+  });
+  els.btnScanAll?.addEventListener("click", () => {
+    scanAllDisks().catch(() => {});
+  });
+  els.btnScanStop?.addEventListener("click", () => {
+    call("stop_disk_scan").catch(() => {});
   });
   els.refreshHistory?.addEventListener("click", () => {
     loadHistory().catch(() => {});

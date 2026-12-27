@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mr-Aurevo-X
+#[cfg(not(windows))]
 use crate::host_exec;
+#[cfg(windows)]
+use crate::spawn::resolve_program;
 use crate::LocalDockError;
 use serde_json::Value;
 use std::path::Path;
+#[cfg(not(windows))]
 use std::process::Stdio;
 
 const PACKAGE_RUNNERS: &[&str] = &["pnpm", "npm", "yarn", "bun"];
@@ -13,6 +17,10 @@ pub fn resolve_launch(
     args: &[String],
     cwd: &Path,
 ) -> Result<(String, Vec<String>), LocalDockError> {
+    // Relative to the project, for example its own virtual environment.
+    if Path::new(command).components().count() > 1 && cwd.join(command).is_file() {
+        return Ok((command.to_string(), args.to_vec()));
+    }
     if program_available(command) {
         return Ok((command.to_string(), args.to_vec()));
     }
@@ -27,8 +35,13 @@ pub fn resolve_launch(
         return Ok(("npm".to_string(), args.to_vec()));
     }
 
+    if cfg!(windows) && command == "python" && program_available("py") {
+        return Ok(("py".to_string(), args.to_vec()));
+    }
+
+    // Translated by the UI (`call()` in app.js).
     Err(LocalDockError::StartFailed(format!(
-        "{command} introuvable sur Linux. Installe-le, ou enregistre un script `node …`."
+        "err_programMissing|{command}"
     )))
 }
 
@@ -96,6 +109,12 @@ fn program_available(command: &str) -> bool {
     host_binary_exists(command)
 }
 
+#[cfg(windows)]
+fn host_binary_exists(name: &str) -> bool {
+    is_safe_binary_name(name) && resolve_program(name).is_absolute()
+}
+
+#[cfg(not(windows))]
 fn host_binary_exists(name: &str) -> bool {
     if !is_safe_binary_name(name) {
         return false;
@@ -131,6 +150,22 @@ mod tests {
         assert_eq!(args, vec!["scripts/dev-local.mjs"]);
         assert!(parse_node_invocation("pnpm --filter x run dev").is_none());
         assert!(parse_node_invocation("node a && node b").is_none());
+    }
+
+    #[test]
+    fn missing_program_is_reported_by_name() {
+        let err = resolve_launch("ld-no-such-tool", &[], Path::new(".")).unwrap_err();
+        assert_eq!(err.to_string(), "err_programMissing|ld-no-such-tool");
+    }
+
+    #[test]
+    fn project_relative_program_is_accepted() {
+        let dir = std::env::temp_dir().join(format!("ld launch rel {}", std::process::id()));
+        std::fs::create_dir_all(dir.join("venv")).unwrap();
+        std::fs::write(dir.join("venv").join("python.exe"), "").unwrap();
+        let (program, _) = resolve_launch("venv/python.exe", &[], &dir).expect("relative");
+        assert_eq!(program, "venv/python.exe");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

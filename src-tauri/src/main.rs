@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Mr-Aurevo-X
 mod github_latest;
 mod history;
+mod snippets;
 mod suite_settings;
 
 #[cfg(not(windows))]
@@ -9,15 +10,18 @@ use localdock_core::host_exec;
 use localdock_core::path_guard::{assert_under_roots, display_path};
 use localdock_core::ports::{self, AppHint, PortRow};
 use localdock_core::registry::{AppEntry, Registry};
-use localdock_core::scanner::{scan_root, ProposedApp};
-use localdock_core::spawn::ProcessManager;
+use localdock_core::scanner::{disk_roots, scan_disks, scan_root, ProposedApp, ScanControl};
+use localdock_core::spawn::{self, ProcessManager};
 use localdock_core::win_paths;
 use localdock_core::LocalDockError;
 use serde::{Deserialize, Serialize};
+use snippets::{ImportResult, Snippet};
 use std::collections::HashSet;
+use std::io::Write;
 use std::path::{Path, PathBuf};
 #[cfg(not(target_os = "linux"))]
 use std::process::Command;
+use std::sync::atomic::Ordering;
 use std::sync::Mutex;
 use tauri::State;
 use uuid::Uuid;
@@ -37,6 +41,8 @@ struct AppState {
     registry_path: PathBuf,
     registry: Mutex<Registry>,
     processes: Mutex<ProcessManager>,
+    disk_scan: ScanControl,
+    disk_scan_running: Mutex<()>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -245,14 +251,16 @@ fn remap_existing_dir(raw: &Path, system_root: &Path) -> Option<PathBuf> {
     std::fs::canonicalize(mapped).ok()
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 fn scan(root: String, state: State<'_, AppState>) -> CommandResult<Vec<ProposedAppView>> {
-    let registry = state
-        .registry
-        .lock()
-        .map_err(|_| "registry mutex poisoned".to_string())?;
-    let root = assert_under_roots(Path::new(&root), &registry.allowed_roots)
-        .map_err(|err| err.to_string())?;
+    let root = {
+        let registry = state
+            .registry
+            .lock()
+            .map_err(|_| "registry mutex poisoned".to_string())?;
+        assert_under_roots(Path::new(&root), &registry.allowed_roots)
+            .map_err(|err| err.to_string())?
+    };
     let shown = display_path(&root);
     let proposals = scan_root(&root, 4)
         .map(|apps| apps.into_iter().map(proposal_to_view).collect::<Vec<_>>())
@@ -263,6 +271,48 @@ fn scan(root: String, state: State<'_, AppState>) -> CommandResult<Vec<ProposedA
         &format!("{} ({})", shown, proposals.len()),
     );
     Ok(proposals)
+}
+
+/// Read-only walk of every fixed disk. Nothing is trusted or registered by it: the UI adds
+/// a project's folder as a root when the user registers that project.
+#[tauri::command(async)]
+fn scan_all_disks(state: State<'_, AppState>) -> CommandResult<Vec<ProposedAppView>> {
+    let _running = state
+        .disk_scan_running
+        .try_lock()
+        .map_err(|_| "err_scanRunning".to_string())?;
+    state.disk_scan.reset();
+    let roots = disk_roots();
+    let proposals: Vec<_> = scan_disks(&roots, &state.disk_scan)
+        .into_iter()
+        .map(proposal_to_view)
+        .collect();
+    let shown: Vec<_> = roots.iter().map(|root| display_path(root)).collect();
+    let _ = history::append(
+        &state.registry_path,
+        "scan",
+        &format!("{} ({})", shown.join(" "), proposals.len()),
+    );
+    Ok(proposals)
+}
+
+#[derive(Debug, Clone, Serialize)]
+struct ScanProgress {
+    folders: usize,
+    found: usize,
+}
+
+#[tauri::command]
+fn disk_scan_progress(state: State<'_, AppState>) -> ScanProgress {
+    ScanProgress {
+        folders: state.disk_scan.folders.load(Ordering::Relaxed),
+        found: state.disk_scan.found.load(Ordering::Relaxed),
+    }
+}
+
+#[tauri::command]
+fn stop_disk_scan(state: State<'_, AppState>) {
+    state.disk_scan.stop.store(true, Ordering::SeqCst);
 }
 
 #[tauri::command]
@@ -322,18 +372,23 @@ fn start_app(id: String, state: State<'_, AppState>) -> CommandResult<()> {
     Ok(())
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 fn stop_app(id: String, state: State<'_, AppState>) -> CommandResult<()> {
-    let (preferred_port, name) = {
+    let app = {
         let registry = state
             .registry
             .lock()
             .map_err(|_| "registry mutex poisoned".to_string())?;
-        let app = registry
+        registry
             .get(&id)
-            .ok_or_else(|| format!("app not found: {id}"))?;
-        (app.preferred_port, app.name.clone())
+            .cloned()
+            .ok_or_else(|| format!("app not found: {id}"))?
     };
+    let (preferred_port, name) = (app.preferred_port, app.name.clone());
+    let compose = spawn::is_compose_app(&app);
+    if compose {
+        spawn::compose_stop(&app).map_err(|err| err.to_string())?;
+    }
     let stop_result = {
         let processes = state
             .processes
@@ -347,7 +402,9 @@ fn stop_app(id: String, state: State<'_, AppState>) -> CommandResult<()> {
             Ok(())
         }
         Err(LocalDockError::NotRunning) => {
-            terminate_loopback_for_app(preferred_port)?;
+            if !compose {
+                terminate_loopback_for_app(preferred_port)?;
+            }
             let _ = history::append(&state.registry_path, "stop", &name);
             Ok(())
         }
@@ -437,6 +494,9 @@ fn kill_port(port: u16, pid: u32, state: State<'_, AppState>) -> CommandResult<(
         .into_iter()
         .find(|row| row.port == port && row.pid == pid && row.is_loopback)
         .ok_or_else(|| "no matching loopback listener for port and pid".to_string())?;
+    if !listener.killable {
+        return Err("err_sharedPort".to_string());
+    }
 
     terminate_pid(listener.pid)?;
     let _ = history::append(
@@ -456,6 +516,9 @@ fn terminate_loopback_for_app(port: Option<u16>) -> CommandResult<()> {
         .into_iter()
         .find(|row| row.port == port && row.is_loopback)
         .ok_or_else(|| format!("no loopback listener on port {port}"))?;
+    if !listener.killable {
+        return Err("err_sharedPort".to_string());
+    }
     terminate_pid(listener.pid)
 }
 
@@ -529,6 +592,10 @@ fn get_about_local_paths(state: State<'_, AppState>) -> CommandResult<Vec<AboutP
             id: "history".into(),
             path: display_path(&dir.join("history.json")),
         });
+        paths.push(AboutPath {
+            id: "snippets".into(),
+            path: display_path(&snippets::snippets_path(&state.registry_path)),
+        });
     }
     paths.push(AboutPath {
         id: "settings".into(),
@@ -554,7 +621,7 @@ fn open_release(url: Option<String>) -> CommandResult<()> {
 fn pick_folder() -> CommandResult<Option<String>> {
     #[cfg(windows)]
     {
-        let picked = rfd::FileDialog::new().set_title("LocalDock").pick_folder();
+        let picked = rfd::FileDialog::new().set_title("Hub Dev").pick_folder();
         Ok(picked.map(|path| display_path(&path)))
     }
 
@@ -565,7 +632,7 @@ fn pick_folder() -> CommandResult<Option<String>> {
 
     #[cfg(not(any(windows, target_os = "linux")))]
     {
-        let picked = rfd::FileDialog::new().set_title("LocalDock").pick_folder();
+        let picked = rfd::FileDialog::new().set_title("Hub Dev").pick_folder();
         Ok(picked.map(|path| display_path(&path)))
     }
 }
@@ -585,7 +652,7 @@ fn pick_folder_linux() -> CommandResult<Option<String>> {
             vec![
                 "--file-selection".into(),
                 "--directory".into(),
-                "--title=LocalDock".into(),
+                "--title=Hub Dev".into(),
                 format!("--filename={home}/"),
             ],
         ),
@@ -617,6 +684,97 @@ fn folder_path_from_dialog_stdout(stdout: &[u8]) -> Option<String> {
 #[tauri::command]
 fn list_history(state: State<'_, AppState>) -> CommandResult<Vec<history::HistoryEvent>> {
     history::list(&state.registry_path)
+}
+
+#[tauri::command]
+fn list_snippets(state: State<'_, AppState>) -> CommandResult<Vec<Snippet>> {
+    snippets::list(&snippets::snippets_path(&state.registry_path))
+}
+
+#[tauri::command]
+fn save_snippet(snippet: Snippet, state: State<'_, AppState>) -> CommandResult<Vec<Snippet>> {
+    snippets::put(&snippets::snippets_path(&state.registry_path), snippet)
+}
+
+#[tauri::command]
+fn delete_snippet(name: String, state: State<'_, AppState>) -> CommandResult<Vec<Snippet>> {
+    snippets::delete(&snippets::snippets_path(&state.registry_path), &name)
+}
+
+#[tauri::command]
+fn import_snippets(payload: String, state: State<'_, AppState>) -> CommandResult<ImportResult> {
+    snippets::import(&snippets::snippets_path(&state.registry_path), &payload)
+}
+
+/// Returns false when the user closes the dialog without choosing a file.
+#[tauri::command]
+fn export_snippets(state: State<'_, AppState>) -> CommandResult<bool> {
+    let data = snippets::export(&snippets::snippets_path(&state.registry_path))?;
+    #[cfg(windows)]
+    {
+        let picked = rfd::FileDialog::new()
+            .set_title("Hub Dev")
+            .set_file_name("snippets.json")
+            .add_filter("JSON", &["json"])
+            .save_file();
+        let Some(path) = picked else {
+            return Ok(false);
+        };
+        std::fs::write(path, data).map_err(|err| err.to_string())?;
+        Ok(true)
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = data;
+        Err("err_windowsOnly".to_string())
+    }
+}
+
+#[derive(Debug, Clone, Serialize)]
+struct LuacResult {
+    available: bool,
+    error: String,
+}
+
+/// Real syntax check with the user's own `luac -p` (parses only, never runs the script).
+#[tauri::command(async)]
+fn check_lua(text: String) -> CommandResult<LuacResult> {
+    let program = ["luac", "luac54", "luac53", "luac51"]
+        .into_iter()
+        .map(spawn::resolve_program)
+        .find(|path| path.is_absolute());
+    let Some(program) = program else {
+        return Ok(LuacResult {
+            available: false,
+            error: String::new(),
+        });
+    };
+    let mut cmd = std::process::Command::new(program);
+    cmd.args(["-p", "-"])
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::piped());
+    #[cfg(windows)]
+    cmd.creation_flags(CREATE_NO_WINDOW);
+    let mut child = cmd.spawn().map_err(|err| err.to_string())?;
+    if let Some(mut stdin) = child.stdin.take() {
+        // luac stops reading at the first error: a broken pipe is not a failure here.
+        let _ = stdin.write_all(text.as_bytes());
+    }
+    let output = child.wait_with_output().map_err(|err| err.to_string())?;
+    let error = if output.status.success() {
+        String::new()
+    } else {
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        let line = stderr.lines().next().unwrap_or("luac").trim();
+        line.split_once("stdin:")
+            .map_or(line, |(_, rest)| rest)
+            .to_string()
+    };
+    Ok(LuacResult {
+        available: true,
+        error,
+    })
 }
 
 fn config_path() -> CommandResult<PathBuf> {
@@ -870,6 +1028,8 @@ fn main() {
             registry_path,
             registry: Mutex::new(registry),
             processes: Mutex::new(ProcessManager::new()),
+            disk_scan: ScanControl::default(),
+            disk_scan_running: Mutex::new(()),
         })
         .invoke_handler(tauri::generate_handler![
             list_apps,
@@ -893,6 +1053,15 @@ fn main() {
             open_release,
             pick_folder,
             list_history,
+            scan_all_disks,
+            disk_scan_progress,
+            stop_disk_scan,
+            list_snippets,
+            save_snippet,
+            delete_snippet,
+            import_snippets,
+            export_snippets,
+            check_lua,
         ])
         .run(tauri::generate_context!())
         .expect("run LocalDock Tauri application");

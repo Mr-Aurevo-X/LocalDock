@@ -1,6 +1,6 @@
 # Release channels
 
-LocalDock ships through the GitHub Releases of this repository:
+Hub Dev ships through the GitHub Releases of this repository:
 
 **https://github.com/Mr-Aurevo-X/LocalDock/releases**
 

@@ -332,6 +332,50 @@ fn running_tree_pids_includes_spawned_descendants() {
     );
 }
 
+/// `npm run dev` starts the server in a child process: Stop has to end that one too.
+#[cfg(windows)]
+#[test]
+fn stop_ends_the_descendants_too() {
+    let cwd = temp_test_dir("ld-spawn-stop-tree");
+    std::fs::write(cwd.join("tree-parent.marker"), "").unwrap();
+    let probe_exe = cwd.join("tree-probe-child.exe");
+    std::fs::copy(std::env::current_exe().unwrap(), &probe_exe).unwrap();
+    let app = AppEntry {
+        id: Uuid::new_v4().to_string(),
+        name: "stop-tree".into(),
+        cwd: cwd.clone(),
+        command: probe_exe.display().to_string(),
+        args: vec![
+            "--ignored".into(),
+            "--exact".into(),
+            "localdock_tree_probe_parent".into(),
+        ],
+        force_loopback: false,
+        ..AppEntry::default()
+    };
+    let manager = ProcessManager::default();
+    manager.start(&app).unwrap();
+    let leaf_path = cwd.join("tree-leaf.pid");
+    let deadline = Instant::now() + Duration::from_secs(8);
+    let mut leaf = 0;
+    while leaf == 0 && Instant::now() < deadline {
+        std::thread::sleep(Duration::from_millis(25));
+        leaf = std::fs::read_to_string(&leaf_path)
+            .ok()
+            .and_then(|text| text.trim().parse::<u32>().ok())
+            .unwrap_or(0);
+    }
+    manager.stop(&app.id).unwrap();
+    std::thread::sleep(Duration::from_millis(300));
+    let alive = localdock_core::process_tree::process_parent_map().contains_key(&leaf);
+    if alive {
+        kill_pid(leaf);
+    }
+    cleanup_dir(&cwd);
+    assert!(leaf > 0, "the child should have started");
+    assert!(!alive, "child {leaf} survived Stop");
+}
+
 #[test]
 #[ignore]
 fn localdock_tree_probe_parent() {

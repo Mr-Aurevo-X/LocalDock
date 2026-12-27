@@ -1,4 +1,4 @@
-# LocalDock — Smoke checklist
+# Hub Dev — Smoke checklist
 
 Manual smoke pass before release or after changes to spawn, registry, ports, or Tauri IPC.
 
@@ -19,7 +19,7 @@ Prerequisites: Rust stable + WebView2 (Windows). Linux consumer: Flatpak + `org.
 - [ ] **Ports ouverts** — Tile shows process name (not only IP), path when known, and “ouvert depuis …”; Stop / kill frees the port.
 - [ ] **Historique** — Scan / start / stop appear on this PC.
 - [ ] **Path guard** — Register a path outside allowed roots → error; entry is not saved.
-- [ ] **Controller not listening** — With LocalDock idle, LocalDock itself is not bound to `0.0.0.0`:
+- [ ] **Controller not listening** — With Hub Dev idle, Hub Dev itself is not bound to `0.0.0.0`:
 
   ```powershell
   netstat -ano | findstr LISTENING | findstr /V "127.0.0.1"
