@@ -10,7 +10,7 @@ A local-only launcher for the dev servers on your Windows PC: register your proj
 
 ![LocalDock](docs/screenshots/ui.png)
 
-On Linux, use [Hub Dev](https://github.com/Mr-Aurevo-X/Hub-Dev-Linux) instead.
+On Linux, use [Hub Dev](https://github.com/MrAurevo/Hub-Dev-Linux) instead.
 
 ## Features
 
