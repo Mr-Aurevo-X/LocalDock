@@ -7,11 +7,14 @@
 
 !define DISPLAYED_NAME "Hub Dev"
 
+; Empty until the files are installed.
+Var InternalName
+
 ; Renames the shortcut just written by the installer, and replaces the one of an earlier update.
 !macro RENAME_SHORTCUT FOLDER
-  ${If} ${FileExists} "${FOLDER}\${PRODUCTNAME}.lnk"
+  ${If} ${FileExists} "${FOLDER}\$InternalName.lnk"
     Delete "${FOLDER}\${DISPLAYED_NAME}.lnk"
-    Rename "${FOLDER}\${PRODUCTNAME}.lnk" "${FOLDER}\${DISPLAYED_NAME}.lnk"
+    Rename "${FOLDER}\$InternalName.lnk" "${FOLDER}\${DISPLAYED_NAME}.lnk"
   ${EndIf}
 !macroend
 
@@ -24,17 +27,19 @@
   ${EndIf}
 !macroend
 
-!macro NSIS_HOOK_PREFINISHPAGE
-  ; The "create a desktop shortcut" box of the last page.
-  !undef MUI_FINISHPAGE_SHOWREADME_FUNCTION
-  !define MUI_FINISHPAGE_SHOWREADME_FUNCTION CreateDisplayedDesktopShortcut
-  Function CreateDisplayedDesktopShortcut
-    Call CreateOrUpdateDesktopShortcut
+; The "create a desktop shortcut" box of the last page runs after NSIS_HOOK_POSTINSTALL, and Tauri
+; has no hook for it: the shortcut is renamed when the installer window closes.
+; This file is included before PRODUCTNAME is defined. The macros are expanded later and may use
+; it, a function may not: it reads the name kept by NSIS_HOOK_POSTINSTALL.
+
+Function .onGUIEnd
+  ${If} $InternalName != ""
     !insertmacro RENAME_SHORTCUT "$DESKTOP"
-  FunctionEnd
-!macroend
+  ${EndIf}
+FunctionEnd
 
 !macro NSIS_HOOK_POSTINSTALL
+  StrCpy $InternalName "${PRODUCTNAME}"
   WriteRegStr SHCTX "${UNINSTKEY}" "DisplayName" "${DISPLAYED_NAME}"
   !insertmacro RENAME_SHORTCUT "$SMPROGRAMS"
   !insertmacro RENAME_SHORTCUT "$DESKTOP"

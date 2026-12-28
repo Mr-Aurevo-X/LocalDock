@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mr-Aurevo-X
+// No console window next to the app in the installed version.
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 mod github_latest;
 mod history;
 mod snippets;

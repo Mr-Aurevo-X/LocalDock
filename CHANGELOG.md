@@ -11,6 +11,7 @@
 - Scan finds many more projects: FastAPI, Flask, Streamlit, Laravel, Rails, Docker Compose, Makefile and Bun, more
   `package.json` scripts, and the project's own Python virtual environment. **Scan the whole PC** looks on every disk.
 - Scan no longer stops at the first unreadable folder or broken `package.json`.
+- The installed app no longer opens a black console window beside its own.
 - Stop also ends the server started by `npm`, `pnpm` or `yarn`, not only the launcher.
 - Starting an app no longer depends on Git Bash being installed.
 - Ports held by Docker or WSL can no longer be killed from the app; Docker Compose projects are stopped through Docker.
