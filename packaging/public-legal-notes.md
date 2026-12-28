@@ -4,4 +4,4 @@ LocalDock : lanceur **100 % local** (aucun compte, aucune télémétrie éditeur
 Le logiciel n’écoute aucun port. Seule connexion hors machine : vérif. version GitHub optionnelle.
 
 Logiciel libre, fourni sans garantie. Texte complet : `LICENSE`, `TERMS.md`, `PRIVACY.md`.
-Code source : https://github.com/Mr-Aurevo-X/LocalDock
+Code source : https://github.com/MrAurevo/Hub-Dev

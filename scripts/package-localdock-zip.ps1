@@ -3,7 +3,7 @@
 # Copyright (C) 2026 Mr-Aurevo-X
 <#
 .SYNOPSIS
-  Pack LocalDock portable zip for GitHub Releases on Mr-Aurevo-X/LocalDock.
+  Pack LocalDock portable zip for GitHub Releases on MrAurevo/Hub-Dev.
 
 .EXAMPLE
   .\scripts\package-localdock-zip.ps1

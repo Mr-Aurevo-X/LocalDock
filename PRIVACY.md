@@ -11,7 +11,7 @@ Hub Dev itself listens on no port. It makes one kind of outbound connection:
 
 | When | Host | What is sent |
 |---|---|---|
-| At startup, and when you turn the check back on in About, **only if** "Check for new versions on GitHub" is on (it is on by default) | `api.github.com` | One HTTPS `GET /repos/Mr-Aurevo-X/LocalDock/releases/latest`, made with the `curl.exe` that ships with Windows. GitHub sees your IP address, a `User-Agent` header naming Hub Dev and its version, and standard HTTPS headers. Nothing about your projects, paths or settings is sent. [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) applies. |
+| At startup, and when you turn the check back on in About, **only if** "Check for new versions on GitHub" is on (it is on by default) | `api.github.com` | One HTTPS `GET /repos/MrAurevo/Hub-Dev/releases/latest`, made with the `curl.exe` that ships with Windows. GitHub sees your IP address, a `User-Agent` header naming Hub Dev and its version, and standard HTTPS headers. Nothing about your projects, paths or settings is sent. [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) applies. |
 
 Turn the check off in About and Hub Dev makes no outbound connection at all.
 
@@ -60,5 +60,5 @@ publisher's side.
 
 ## 6. Contact
 
-Questions: open an issue on <https://github.com/Mr-Aurevo-X/LocalDock/issues>.
+Questions: open an issue on <https://github.com/MrAurevo/Hub-Dev/issues>.
 Security problems: see [`SECURITY.md`](SECURITY.md) (private reporting).

@@ -13,7 +13,7 @@ toute version ultérieure (`GPL-3.0-or-later`, fichier `LICENSE`). Vous pouvez l
 tout usage, l’étudier, le modifier et le partager, modifié ou non, aux conditions de cette
 licence. Rien dans ces conditions ne limite ces droits.
 
-Code source : <https://github.com/Mr-Aurevo-X/LocalDock>.
+Code source : <https://github.com/MrAurevo/Hub-Dev>.
 Versions officielles : les Releases GitHub de ce dépôt. Les versions publiées avant la 0.2.0
 restent sous leur licence d’origine (PolyForm Noncommercial 1.0.0).
 

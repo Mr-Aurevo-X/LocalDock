@@ -12,7 +12,7 @@ Hub Dev n’écoute aucun port. Il ne fait qu’un seul type de connexion sortan
 
 | Quand | Hôte | Ce qui est envoyé |
 |---|---|---|
-| Au démarrage, et quand vous réactivez la vérification dans À propos, **seulement si** « Vérifier les nouvelles versions sur GitHub » est activé (activé par défaut) | `api.github.com` | Une requête HTTPS `GET /repos/Mr-Aurevo-X/LocalDock/releases/latest`, faite avec le `curl.exe` fourni par Windows. GitHub voit votre adresse IP, un en-tête `User-Agent` indiquant Hub Dev et sa version, et les en-têtes HTTPS standard. Rien sur vos projets, chemins ou réglages. La politique de confidentialité de GitHub s’applique. |
+| Au démarrage, et quand vous réactivez la vérification dans À propos, **seulement si** « Vérifier les nouvelles versions sur GitHub » est activé (activé par défaut) | `api.github.com` | Une requête HTTPS `GET /repos/MrAurevo/Hub-Dev/releases/latest`, faite avec le `curl.exe` fourni par Windows. GitHub voit votre adresse IP, un en-tête `User-Agent` indiquant Hub Dev et sa version, et les en-têtes HTTPS standard. Rien sur vos projets, chemins ou réglages. La politique de confidentialité de GitHub s’applique. |
 
 Désactivez la vérification dans À propos : Hub Dev ne fait alors plus aucune connexion sortante.
 
@@ -61,5 +61,5 @@ L’éditeur ne détient aucune donnée sur vous : il n’y a rien à demander n
 
 ## 6. Contact
 
-Questions : ouvrez une issue sur <https://github.com/Mr-Aurevo-X/LocalDock/issues>.
+Questions : ouvrez une issue sur <https://github.com/MrAurevo/Hub-Dev/issues>.
 Failles de sécurité : voir `SECURITY.md` (signalement privé).

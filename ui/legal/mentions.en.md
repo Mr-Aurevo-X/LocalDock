@@ -4,7 +4,7 @@ Publisher: Mr-Aurevo
 Copyright (C) 2026 Mr-Aurevo
 
 License: GNU General Public License v3.0 or later (GPL-3.0-or-later). Hub Dev is free software: you may use, study, change and share it under that license.
-Source code: https://github.com/Mr-Aurevo-X/LocalDock
+Source code: https://github.com/MrAurevo/Hub-Dev
 Releases are hosted on GitHub (Microsoft).
 
 Provided as is, without warranty, to the extent permitted by law (GPL sections 15 and 16).

@@ -6,7 +6,7 @@ Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifi
 Ce programme est distribué dans l’espoir qu’il sera utile, mais SANS AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou d’ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU General Public License pour plus de détails. (Résumé non officiel : seul le texte anglais de la licence fait foi.)
 
 Texte complet de la licence : fichier LICENSE à côté de localdock.exe, ou https://www.gnu.org/licenses/gpl-3.0.txt
-Code source : https://github.com/Mr-Aurevo-X/LocalDock
+Code source : https://github.com/MrAurevo/Hub-Dev
 Les versions antérieures à la 0.2.0 restent sous leur licence d’origine (PolyForm Noncommercial 1.0.0).
 
 Composants tiers (ils gardent leurs licences, toutes compatibles avec la GPL) :

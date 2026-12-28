@@ -12,7 +12,7 @@ const state = {
   version: "0.1.0",
   settings: { language: "fr", checkGithubUpdates: true },
   aboutPaths: [],
-  releaseUrl: "https://github.com/Mr-Aurevo-X/LocalDock/releases/latest",
+  releaseUrl: "https://github.com/MrAurevo/Hub-Dev/releases/latest",
 };
 
 const els = {

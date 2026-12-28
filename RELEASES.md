@@ -2,7 +2,7 @@
 
 Hub Dev ships through the GitHub Releases of this repository:
 
-**https://github.com/Mr-Aurevo-X/LocalDock/releases**
+**https://github.com/MrAurevo/Hub-Dev/releases**
 
 Each release carries:
 

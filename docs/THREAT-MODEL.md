@@ -43,7 +43,7 @@ Child dev server (prefer 127.0.0.1 bind)
 - **`scan_all_disks`:** reads folder names and project files on fixed disks, on click only. It trusts and registers nothing; registering a proposal adds that project's folder as a root.
 - **`check_lua`:** sends the text to the user's own `luac -p -` through stdin (parse only, never run), when `luac` is on `PATH`.
 - **Snippets:** stored as plain text in `snippets.json`; export writes only where the user chose in the save dialog.
-- **`check_github_latest` / `open_release`:** optional read-only GitHub Latest for `Mr-Aurevo-X/LocalDock`. No download, no install. Honors `checkGithubUpdates` in shared Mr-Aurevo-X settings.
+- **`check_github_latest` / `open_release`:** optional read-only GitHub Latest for `MrAurevo/Hub-Dev`. No download, no install. Honors `checkGithubUpdates` in shared Mr-Aurevo-X settings.
 
 ## Dependency policy
 
@@ -85,7 +85,7 @@ Permitted matches:
 
 - Loopback open URL builders: `http://127.0.0.1:…` and `http://localhost:…`
 - Allowlisted support / legal contact URLs only (Discord, GitHub org / Hub Dev repo, the donations page) used by `open_support`, `open_release`, `ui/support-crypto.js` and `ui/legal/*.md`
-- Optional GitHub Latest API: `https://api.github.com/repos/Mr-Aurevo-X/LocalDock/releases/latest`
+- Optional GitHub Latest API: `https://api.github.com/repos/MrAurevo/Hub-Dev/releases/latest`
 - No other remote `http://` or `https://` literals in application source
 
 `open_support` opens the system browser for voluntary donations/contact. A donation is **not** a license fee.

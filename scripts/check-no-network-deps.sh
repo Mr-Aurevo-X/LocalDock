@@ -83,7 +83,7 @@ fi
 
 echo "== Hub Dev: URL grep gate =="
 SCAN_PATHS=(crates src-tauri/src ui)
-ALLOW_RE='http://127\.0\.0\.1|http://localhost|https://github\.com/Mr-Aurevo-X|https://api\.github\.com/repos/Mr-Aurevo-X/LocalDock|https://discord\.com/users/406891052516114442'
+ALLOW_RE='http://127\.0\.0\.1|http://localhost|https://github\.com/Mr-Aurevo-X|https://github\.com/MrAurevo/Hub-Dev|https://api\.github\.com/repos/MrAurevo/Hub-Dev|https://discord\.com/users/406891052516114442'
 url_failures=()
 
 if command -v rg >/dev/null 2>&1; then

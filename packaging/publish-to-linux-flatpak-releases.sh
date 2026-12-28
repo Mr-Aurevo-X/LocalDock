@@ -56,7 +56,7 @@ flatpak run ${APP_ID}
 \`\`\`
 
 Registre : \`~/.var/app/${APP_ID}/config/LocalDock/\`
-Source : https://github.com/Mr-Aurevo-X/LocalDock
+Source : https://github.com/MrAurevo/Hub-Dev
 
 ${LEGAL_NOTES}
 EOF

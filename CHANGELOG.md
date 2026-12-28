@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The project page is now https://github.com/MrAurevo/Hub-Dev. The old address still leads there.
+
 ## 0.3.0
 
 - **LocalDock is now called Hub Dev.** It is the same app: installing this version updates LocalDock and keeps your
@@ -63,4 +67,4 @@ Windows builds are not code-signed; SmartScreen may warn. Each asset is listed w
 
 ## 0.1.6 and earlier
 
-See the [GitHub Releases](https://github.com/Mr-Aurevo-X/LocalDock/releases).
+See the [GitHub Releases](https://github.com/MrAurevo/Hub-Dev/releases).

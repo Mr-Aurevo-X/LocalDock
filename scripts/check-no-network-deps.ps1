@@ -96,7 +96,8 @@ $AllowPatterns = @(
     'http://127\.0\.0\.1',
     'http://localhost',
     'https://github\.com/Mr-Aurevo-X',
-    'https://api\.github\.com/repos/Mr-Aurevo-X/LocalDock',
+    'https://github\.com/MrAurevo/Hub-Dev',
+    'https://api\.github\.com/repos/MrAurevo/Hub-Dev',
     'https://discord\.com/users/406891052516114442',
     'https://www\.gnu\.org/licenses/',
     'https://docs\.github\.com/site-policy/'

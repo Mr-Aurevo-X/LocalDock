@@ -4,15 +4,18 @@ use localdock_core::host_exec;
 use localdock_core::version::{is_remote_newer, normalize_version};
 use serde::{Deserialize, Serialize};
 
-const PRODUCT_REPO: &str = "Mr-Aurevo-X/LocalDock";
-const LATEST_API: &str = "https://api.github.com/repos/Mr-Aurevo-X/LocalDock/releases/latest";
-pub const RELEASES_PAGE: &str = "https://github.com/Mr-Aurevo-X/LocalDock/releases/latest";
-pub const REPO_PAGE: &str = "https://github.com/Mr-Aurevo-X/LocalDock";
+const PRODUCT_REPO: &str = "MrAurevo/Hub-Dev";
+const LATEST_API: &str = "https://api.github.com/repos/MrAurevo/Hub-Dev/releases/latest";
+pub const RELEASES_PAGE: &str = "https://github.com/MrAurevo/Hub-Dev/releases/latest";
+pub const REPO_PAGE: &str = "https://github.com/MrAurevo/Hub-Dev";
 
 /// Owners accepted for a release page. The repositories are moving from Mr-Aurevo-X to MrAurevo:
 /// GitHub redirects the old address, and `html_url` then names the new owner. Exact names only,
 /// compared in lower case.
 const RELEASE_OWNERS: [&str; 2] = ["mr-aurevo-x", "mraurevo"];
+
+/// The repository was called LocalDock before Hub-Dev.
+const RELEASE_REPOS: [&str; 2] = ["Hub-Dev", "LocalDock"];
 
 #[cfg(windows)]
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
@@ -135,7 +138,7 @@ fn curl_bin() -> &'static str {
     }
 }
 
-/// `https://github.com/<accepted owner>/LocalDock/releases…`, nothing else.
+/// `https://github.com/<accepted owner>/<accepted name>/releases…`, nothing else.
 fn is_release_url(url: &str) -> bool {
     let Some(rest) = url.strip_prefix("https://github.com/") else {
         return false;
@@ -144,7 +147,9 @@ fn is_release_url(url: &str) -> bool {
     let mut parts = path.split('/');
     let owner = parts.next().unwrap_or("").to_ascii_lowercase();
     RELEASE_OWNERS.contains(&owner.as_str())
-        && parts.next() == Some("LocalDock")
+        && parts
+            .next()
+            .is_some_and(|repo| RELEASE_REPOS.contains(&repo))
         && parts.next() == Some("releases")
         && !parts.any(|part| part == "..")
 }
@@ -177,7 +182,7 @@ pub fn allowlisted_release_url(url: &str) -> Result<String, String> {
     if url == REPO_PAGE || is_release_url(url) {
         return Ok(url.to_string());
     }
-    Err("only the LocalDock GitHub repo / releases URLs are allowed".to_string())
+    Err("only the Hub Dev GitHub repo / releases URLs are allowed".to_string())
 }
 
 #[cfg(test)]
@@ -205,12 +210,14 @@ mod tests {
 
     #[test]
     fn a_release_moved_to_the_new_owner_keeps_its_page() {
-        let page = "https://github.com/MrAurevo/LocalDock/releases/tag/v9.0.0";
+        let page = "https://github.com/MrAurevo/Hub-Dev/releases/tag/v9.0.0";
         let body = format!(r#"{{"tag_name":"v9.0.0","html_url":"{page}"}}"#);
         let info = parse_latest_body(&body, "0.1.0").unwrap();
         assert!(info.newer);
         assert_eq!(info.html_url, page);
         assert!(allowlisted_release_url(page).is_ok());
+        let old_name = "https://github.com/MrAurevo/LocalDock/releases/tag/v9.0.0";
+        assert!(allowlisted_release_url(old_name).is_ok());
         assert!(allowlisted_release_url(RELEASES_PAGE).is_ok());
         assert!(allowlisted_release_url(REPO_PAGE).is_ok());
     }
@@ -223,6 +230,7 @@ mod tests {
             "https://github.com/evil/MrAurevo/LocalDock/releases/tag/v9.0.0",
             "https://github.com.evil.example/MrAurevo/LocalDock/releases/tag/v9.0.0",
             "http://github.com/MrAurevo/LocalDock/releases/tag/v9.0.0",
+            "https://github.com/MrAurevo/Hub-Dev-evil/releases/tag/v9.0.0",
             "https://github.com/MrAurevo/LocalDock-evil/releases/tag/v9.0.0",
             "https://github.com/MrAurevo/Other/releases/tag/v9.0.0",
             "https://github.com/MrAurevo/LocalDock/releases/../../../evil",

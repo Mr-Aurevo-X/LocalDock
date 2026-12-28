@@ -1,12 +1,12 @@
 # Hub Dev
 
-> **Beta.** Hub Dev is in beta: it works, but expect rough edges. Please report problems in the [issues](https://github.com/MrAurevo/LocalDock/issues).
+> **Beta.** Hub Dev is in beta: it works, but expect rough edges. Please report problems in the [issues](https://github.com/MrAurevo/Hub-Dev/issues).
 
 A local-only launcher for the dev servers on your Windows PC: register your projects, start and stop them, see every port that is open on loopback, and keep a few text tools at hand.
 
-**Formerly LocalDock.** The app was renamed; its files, folders and this repository keep the old name, so an update keeps your registered apps.
+**Formerly LocalDock.** The app and this repository were renamed; the installed files and folders keep the old name, so an update keeps your registered apps.
 
-[![Latest release](https://img.shields.io/github/v/release/MrAurevo/LocalDock?style=flat-square&label=&color=e53935)](https://github.com/MrAurevo/LocalDock/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/MrAurevo/Hub-Dev?style=flat-square&label=&color=e53935)](https://github.com/MrAurevo/Hub-Dev/releases/latest)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 ![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-informational?style=flat-square)
 
@@ -27,7 +27,7 @@ The Linux edition is a separate app: [Hub Dev for Linux](https://github.com/MrAu
 
 ## Download
 
-Get the latest version from [Releases](https://github.com/MrAurevo/LocalDock/releases/latest):
+Get the latest version from [Releases](https://github.com/MrAurevo/Hub-Dev/releases/latest):
 
 - **`LocalDock_<version>_x64-setup.exe`**: the installer. It installs for the current user, without administrator rights, and adds a Start menu shortcut. Uninstall it from Windows Settings › Apps. To update, run the newer installer: your registered apps are kept.
 
@@ -44,7 +44,7 @@ sha256sum LocalDock_0.2.0_x64-setup.exe
 Hub Dev needs the Microsoft Edge WebView2 runtime, which Windows 10 and 11 normally include; the installer fetches it if it is missing.
 
 > [!NOTE]
-> **SmartScreen or antivirus warning?** The app is not code-signed, so Windows SmartScreen may warn about an unknown publisher, and an antivirus may flag it by mistake (false positive). Check that the file comes from the [releases](https://github.com/MrAurevo/LocalDock/releases) and that its SHA-256 matches the one published there, then choose "More info" › "Run anyway". If it does not match, do not run it. Never turn off your antivirus for it: when in doubt, build it from source.
+> **SmartScreen or antivirus warning?** The app is not code-signed, so Windows SmartScreen may warn about an unknown publisher, and an antivirus may flag it by mistake (false positive). Check that the file comes from the [releases](https://github.com/MrAurevo/Hub-Dev/releases) and that its SHA-256 matches the one published there, then choose "More info" › "Run anyway". If it does not match, do not run it. Never turn off your antivirus for it: when in doubt, build it from source.
 
 Requirements: Windows 10 or 11, 64-bit.
 
@@ -94,7 +94,7 @@ Issues are welcome (bugs, ideas); pull requests are not accepted. See [CONTRIBUT
 > [!IMPORTANT]
 > **Provided as is, without warranty of any kind.** You use it at your own risk. To the extent permitted by law, the author is not liable for any damage or loss of data.
 >
-> **The only official downloads are the [releases of this repository](https://github.com/MrAurevo/LocalDock/releases).** The author is not responsible for copies, modified versions or downloads offered anywhere else.
+> **The only official downloads are the [releases of this repository](https://github.com/MrAurevo/Hub-Dev/releases).** The author is not responsible for copies, modified versions or downloads offered anywhere else.
 
 ## License
 
