@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - **LocalDock is now called Hub Dev.** It is the same app: installing this version updates LocalDock and keeps your
   registered apps. Its folders, installer file and repository keep the old name.
@@ -15,6 +15,8 @@
 - Stop also ends the server started by `npm`, `pnpm` or `yarn`, not only the launcher.
 - Starting an app no longer depends on Git Bash being installed.
 - Ports held by Docker or WSL can no longer be killed from the app; Docker Compose projects are stopped through Docker.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
 
 ## 0.2.4
 
