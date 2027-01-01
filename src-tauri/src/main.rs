@@ -624,7 +624,9 @@ fn open_release(url: Option<String>) -> CommandResult<()> {
 fn pick_folder() -> CommandResult<Option<String>> {
     #[cfg(windows)]
     {
-        let picked = rfd::FileDialog::new().set_title("PC Command | Dev").pick_folder();
+        let picked = rfd::FileDialog::new()
+            .set_title("PC Command | Dev")
+            .pick_folder();
         Ok(picked.map(|path| display_path(&path)))
     }
 
@@ -635,7 +637,9 @@ fn pick_folder() -> CommandResult<Option<String>> {
 
     #[cfg(not(any(windows, target_os = "linux")))]
     {
-        let picked = rfd::FileDialog::new().set_title("PC Command | Dev").pick_folder();
+        let picked = rfd::FileDialog::new()
+            .set_title("PC Command | Dev")
+            .pick_folder();
         Ok(picked.map(|path| display_path(&path)))
     }
 }
