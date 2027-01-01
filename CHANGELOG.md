@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.3.1
 
 - **Hub Dev is now called PC Command | Dev**, like the other PC Command apps. It is the same app: installing this
-  version updates Hub Dev and keeps your registered apps.
+  version updates Hub Dev, renames its shortcuts and keeps your registered apps.
 - The project page is now https://github.com/MrAurevo/Hub-Dev. The old address still leads there.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
 
 ## 0.3.0
 
