@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.1
+## 0.3.2
 
 - **Hub Dev is now called PC Command | Dev**, like the other PC Command apps. It is the same app: installing this
   version updates Hub Dev, renames its shortcuts and keeps your registered apps.
