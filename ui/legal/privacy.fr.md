@@ -1,36 +1,36 @@
-# Confidentialité — Hub Dev
+# Confidentialité — PC Command | Dev
 
-Éditeur : Mr-Aurevo · Produit : Hub Dev
+Éditeur : Mr-Aurevo · Produit : PC Command | Dev
 
-Hub Dev fonctionne sur votre PC. Pas de compte, pas d’analytics, pas de télémétrie, pas de
+PC Command | Dev fonctionne sur votre PC. Pas de compte, pas d’analytics, pas de télémétrie, pas de
 rapport de plantage. L’éditeur (Mr-Aurevo) n’exploite aucun serveur et ne reçoit aucune donnée
 de l’app.
 
-## 1. Connexions réseau faites par Hub Dev
+## 1. Connexions réseau faites par PC Command | Dev
 
-Hub Dev n’écoute aucun port. Il ne fait qu’un seul type de connexion sortante :
+PC Command | Dev n’écoute aucun port. Il ne fait qu’un seul type de connexion sortante :
 
 | Quand | Hôte | Ce qui est envoyé |
 |---|---|---|
-| Au démarrage, et quand vous réactivez la vérification dans À propos, **seulement si** « Vérifier les nouvelles versions sur GitHub » est activé (activé par défaut) | `api.github.com` | Une requête HTTPS `GET /repos/MrAurevo/Hub-Dev/releases/latest`, faite avec le `curl.exe` fourni par Windows. GitHub voit votre adresse IP, un en-tête `User-Agent` indiquant Hub Dev et sa version, et les en-têtes HTTPS standard. Rien sur vos projets, chemins ou réglages. La politique de confidentialité de GitHub s’applique. |
+| Au démarrage, et quand vous réactivez la vérification dans À propos, **seulement si** « Vérifier les nouvelles versions sur GitHub » est activé (activé par défaut) | `api.github.com` | Une requête HTTPS `GET /repos/MrAurevo/Hub-Dev/releases/latest`, faite avec le `curl.exe` fourni par Windows. GitHub voit votre adresse IP, un en-tête `User-Agent` indiquant PC Command \| Dev et sa version, et les en-têtes HTTPS standard. Rien sur vos projets, chemins ou réglages. La politique de confidentialité de GitHub s’applique. |
 
-Désactivez la vérification dans À propos : Hub Dev ne fait alors plus aucune connexion sortante.
+Désactivez la vérification dans À propos : PC Command | Dev ne fait alors plus aucune connexion sortante.
 
 ## 2. Liens que vous choisissez d’ouvrir
 
 Ils s’ouvrent dans votre navigateur, seulement quand vous cliquez. Le site ouvert voit ce que
 toute visite envoie (au minimum votre adresse IP), selon sa propre politique :
 
-- `github.com` — dépôt et releases Hub Dev (À propos, bandeau de mise à jour) ;
+- `github.com` — dépôt et releases PC Command | Dev (À propos, bandeau de mise à jour) ;
 - `discord.com` — bouton Discord facultatif ;
 - `http://127.0.0.1:<port>` / `http://localhost:<port>` — vos propres serveurs de dev (« Ouvrir »).
 
 La fenêtre des dons crypto copie seulement une adresse dans le presse-papiers. Rien n’est envoyé.
 
-## 3. Ce que Hub Dev ne contrôle pas
+## 3. Ce que PC Command | Dev ne contrôle pas
 
 - **Les apps que vous lancez.** Les serveurs de dev enregistrés sont des programmes normaux.
-  Hub Dev les oriente vers `127.0.0.1`, mais leur trafic réseau (gestionnaires de paquets, API)
+  PC Command | Dev les oriente vers `127.0.0.1`, mais leur trafic réseau (gestionnaires de paquets, API)
   leur appartient.
 - **L’installeur.** Si Microsoft Edge WebView2 Runtime manque (rare sous Windows 10/11),
   l’installeur télécharge l’amorceur WebView2 chez Microsoft.
@@ -53,7 +53,7 @@ Les chemins du registre, de l’historique et des extraits sont aussi affichés 
 
 ## 5. Tout effacer
 
-1. Désinstallez Hub Dev depuis Paramètres Windows → Applications (ou supprimez le dossier portable).
+1. Désinstallez PC Command | Dev depuis Paramètres Windows → Applications (ou supprimez le dossier portable).
 2. Supprimez `%APPDATA%\LocalDock\` et `%LOCALAPPDATA%\dev.localdock.app\`.
 3. Supprimez `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` si aucune autre app Mr-Aurevo ne l’utilise.
 

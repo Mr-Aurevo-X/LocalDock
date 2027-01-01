@@ -6,6 +6,6 @@ Issues are welcome (bugs, ideas). Pull requests are not accepted. Security issue
 - Bug: <https://github.com/MrAurevo/Hub-Dev/issues/new?template=bug_report.yml>
 - Idea: <https://github.com/MrAurevo/Hub-Dev/issues/new?template=feature_request.yml>
 
-Hub Dev is free software under GPL-3.0-or-later ([LICENSE](LICENSE)): you may fork it and
+PC Command | Dev is free software under GPL-3.0-or-later ([LICENSE](LICENSE)): you may fork it and
 change it under that license. Please rename your fork and replace the icons
 ([TRADEMARK.md](TRADEMARK.md)).

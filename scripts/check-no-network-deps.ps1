@@ -3,10 +3,10 @@
 # Copyright (C) 2026 Mr-Aurevo-X
 <#
 .SYNOPSIS
-  Hub Dev security gate: direct network deps + URL grep scan.
+  PC Command | Dev security gate: direct network deps + URL grep scan.
 
 .DESCRIPTION
-  Fails if Hub Dev-owned Cargo.toml files declare HTTP client crates directly,
+  Fails if PC Command | Dev-owned Cargo.toml files declare HTTP client crates directly,
   or if application source contains disallowed http(s):// literals.
   See docs/THREAT-MODEL.md for transitive Tauri exceptions.
 #>
@@ -46,7 +46,7 @@ function Get-DirectDependencyNames {
     return $names
 }
 
-Write-Host '== Hub Dev: direct dependency check =='
+Write-Host '== PC Command | Dev: direct dependency check =='
 $depFailures = @()
 foreach ($toml in $LocalTomls) {
     if (-not (Test-Path -LiteralPath $toml)) {
@@ -67,7 +67,7 @@ if ($depFailures.Count -gt 0) {
 }
 
 if (Get-Command cargo -ErrorAction SilentlyContinue) {
-    Write-Host '== Hub Dev: cargo tree depth-1 verification =='
+    Write-Host '== PC Command | Dev: cargo tree depth-1 verification =='
     foreach ($pkg in @('localdock-core', 'localdock')) {
         $lines = & cargo tree --depth 1 -p $pkg --prefix none 2>&1
         if ($LASTEXITCODE -ne 0) {
@@ -86,7 +86,7 @@ if (Get-Command cargo -ErrorAction SilentlyContinue) {
     Write-Warning 'cargo not found; skipped cargo tree verification'
 }
 
-Write-Host '== Hub Dev: URL grep gate =='
+Write-Host '== PC Command | Dev: URL grep gate =='
 $ScanPaths = @(
     (Join-Path $Root 'crates'),
     (Join-Path $Root 'src-tauri\src'),
@@ -143,7 +143,7 @@ if ($urlFailures.Count -gt 0) {
     Write-Error ("Disallowed http(s):// literals:`n" + ($urlFailures -join [Environment]::NewLine))
 }
 
-Write-Host '== Hub Dev: Semgrep security scan =='
+Write-Host '== PC Command | Dev: Semgrep security scan =='
 $semgrepPaths = @(
     (Join-Path $Root 'crates'),
     (Join-Path $Root 'src-tauri'),
@@ -159,7 +159,7 @@ if (Get-Command semgrep -ErrorAction SilentlyContinue) {
     Write-Warning 'semgrep not installed; skipped (install for release — see docs/THREAT-MODEL.md)'
 }
 
-Write-Host '== Hub Dev: gitleaks secret scan =='
+Write-Host '== PC Command | Dev: gitleaks secret scan =='
 if (Get-Command gitleaks -ErrorAction SilentlyContinue) {
     & gitleaks detect --source $Root --no-banner
     if ($LASTEXITCODE -ne 0) {
@@ -170,4 +170,4 @@ if (Get-Command gitleaks -ErrorAction SilentlyContinue) {
     Write-Warning 'gitleaks not installed; skipped (install for release — see docs/THREAT-MODEL.md)'
 }
 
-Write-Host 'OK: Hub Dev network dependency and URL gates passed.'
+Write-Host 'OK: PC Command | Dev network dependency and URL gates passed.'

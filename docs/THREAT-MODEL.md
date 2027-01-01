@@ -1,8 +1,8 @@
-# Hub Dev — Threat model and security design
+# PC Command | Dev — Threat model and security design
 
 To report a vulnerability, see [`SECURITY.md`](../SECURITY.md).
 
-Hub Dev is a **local-only** launcher for loopback dev servers. The controller process must not expose a network control plane. The only optional outbound call is a **read-only GitHub Latest** check when the user leaves that toggle on.
+PC Command | Dev is a **local-only** launcher for loopback dev servers. The controller process must not expose a network control plane. The only optional outbound call is a **read-only GitHub Latest** check when the user leaves that toggle on.
 
 ## Threat model
 
@@ -14,14 +14,14 @@ Hub Dev is a **local-only** launcher for loopback dev servers. The controller pr
 | Command injection via UI | Structured argv from registry; never `shell=true` with free text |
 | Path escape / launching outside tree | Paths canonicalized; must resolve under `allowed_roots`; reject `..` |
 | App binds `0.0.0.0` and exposes LAN | Inject `HOST`/`PORT` + framework flags; warn on non-loopback bind |
-| Accidental outbound from Hub Dev | No HTTP client crates in **direct** deps; no updater/install; optional GitHub Latest via OS `curl` if the About toggle is on; grep gate on URLs; `open_support` / `open_release` allowlists |
+| Accidental outbound from PC Command \| Dev | No HTTP client crates in **direct** deps; no updater/install; optional GitHub Latest via OS `curl` if the About toggle is on; grep gate on URLs; `open_support` / `open_release` allowlists |
 | Registry tampering | Config under user data dir with restrictive permissions |
 
 ### Trust boundary
 
-Anything running **as the same OS user** can already run commands. Hub Dev does not widen that boundary; it must not create a **network-reachable** control plane.
+Anything running **as the same OS user** can already run commands. PC Command | Dev does not widen that boundary; it must not create a **network-reachable** control plane.
 
-Child processes may use the network for dev tooling (package managers, APIs). That is expected and outside Hub Dev’s control.
+Child processes may use the network for dev tooling (package managers, APIs). That is expected and outside PC Command | Dev’s control.
 
 ## Architecture (security-relevant)
 
@@ -49,7 +49,7 @@ Child dev server (prefer 127.0.0.1 bind)
 
 ### Direct dependencies (must pass gate)
 
-Hub Dev-owned packages:
+PC Command | Dev-owned packages:
 
 - `crates/localdock-core`
 - `src-tauri` (`localdock`)
@@ -62,7 +62,7 @@ Allowed direct deps today: serialization (`serde`, `serde_json`), errors (`thise
 
 ### Transitive exceptions (Tauri / WebView)
 
-`Cargo.lock` may contain `reqwest`, `hyper`, `tokio` networking stacks **transitively** via `tauri` and its WebView/runtime graph. That is expected for Tauri 2 on desktop; Hub Dev does not call these crates and does not enable Tauri’s updater or remote plugins.
+`Cargo.lock` may contain `reqwest`, `hyper`, `tokio` networking stacks **transitively** via `tauri` and its WebView/runtime graph. That is expected for Tauri 2 on desktop; PC Command | Dev does not call these crates and does not enable Tauri’s updater or remote plugins.
 
 Verify with:
 
@@ -84,7 +84,7 @@ rg -n "https?://" crates src-tauri/src ui --glob '!docs/**'
 Permitted matches:
 
 - Loopback open URL builders: `http://127.0.0.1:…` and `http://localhost:…`
-- Allowlisted support / legal contact URLs only (Discord, GitHub org / Hub Dev repo, the donations page) used by `open_support`, `open_release`, `ui/support-crypto.js` and `ui/legal/*.md`
+- Allowlisted support / legal contact URLs only (Discord, GitHub org / PC Command | Dev repo, the donations page) used by `open_support`, `open_release`, `ui/support-crypto.js` and `ui/legal/*.md`
 - Optional GitHub Latest API: `https://api.github.com/repos/MrAurevo/Hub-Dev/releases/latest`
 - No other remote `http://` or `https://` literals in application source
 
@@ -100,7 +100,7 @@ Before tagging a release:
 2. `cargo test -p localdock-core`
 3. `cargo check -p localdock`
 4. Semgrep / gitleaks: the check scripts run them when installed and **fail on findings**; missing tools emit a warning only (OK for local dev).
-5. Manual smoke: idle Hub Dev PID shows no unexpected listen sockets or outbound connections (Wireshark / TCPView / `ss -tlnp`).
+5. Manual smoke: idle PC Command | Dev PID shows no unexpected listen sockets or outbound connections (Wireshark / TCPView / `ss -tlnp`).
 
 ## Reporting issues
 

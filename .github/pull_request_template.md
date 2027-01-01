@@ -6,4 +6,4 @@
   https://github.com/MrAurevo/Hub-Dev/issues/new/choose
 - Security problem? Report it privately: see SECURITY.md.
 
-You are free to fork Hub Dev under GPL-3.0-or-later (see LICENSE and TRADEMARK.md).
+You are free to fork PC Command | Dev under GPL-3.0-or-later (see LICENSE and TRADEMARK.md).

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Mr-Aurevo-X
-# Hub Dev security gate: direct network deps + URL grep scan.
+# PC Command | Dev security gate: direct network deps + URL grep scan.
 # See docs/THREAT-MODEL.md for transitive Tauri exceptions.
 set -euo pipefail
 
@@ -37,7 +37,7 @@ collect_direct_deps() {
   ' "$toml"
 }
 
-echo "== Hub Dev: direct dependency check =="
+echo "== PC Command | Dev: direct dependency check =="
 for toml in "${LOCAL_TOMLS[@]}"; do
   if [[ ! -f "$toml" ]]; then
     dep_failures+=("Missing Cargo.toml: $toml")
@@ -59,7 +59,7 @@ if ((${#dep_failures[@]} > 0)); then
 fi
 
 if command -v cargo >/dev/null 2>&1; then
-  echo "== Hub Dev: cargo tree depth-1 verification =="
+  echo "== PC Command | Dev: cargo tree depth-1 verification =="
   for pkg in localdock-core localdock; do
     mapfile -t lines < <(cargo tree --depth 1 -p "$pkg" --prefix none)
     direct_deps=()
@@ -81,7 +81,7 @@ else
   echo "WARN: cargo not found; skipped cargo tree verification" >&2
 fi
 
-echo "== Hub Dev: URL grep gate =="
+echo "== PC Command | Dev: URL grep gate =="
 SCAN_PATHS=(crates src-tauri/src ui)
 ALLOW_RE='http://127\.0\.0\.1|http://localhost|https://github\.com/Mr-Aurevo-X|https://github\.com/MrAurevo/Hub-Dev|https://api\.github\.com/repos/MrAurevo/Hub-Dev|https://discord\.com/users/406891052516114442'
 url_failures=()
@@ -113,7 +113,7 @@ if ((${#url_failures[@]} > 0)); then
   exit 1
 fi
 
-echo "== Hub Dev: Semgrep security scan =="
+echo "== PC Command | Dev: Semgrep security scan =="
 if command -v semgrep >/dev/null 2>&1; then
   semgrep scan --config p/security-audit --error crates src-tauri ui
   echo "semgrep: no findings"
@@ -121,7 +121,7 @@ else
   echo "WARN: semgrep not installed; skipped (install for release — see docs/THREAT-MODEL.md)" >&2
 fi
 
-echo "== Hub Dev: gitleaks secret scan =="
+echo "== PC Command | Dev: gitleaks secret scan =="
 if command -v gitleaks >/dev/null 2>&1; then
   gitleaks detect --source "$ROOT" --no-banner
   echo "gitleaks: no findings"
@@ -129,4 +129,4 @@ else
   echo "WARN: gitleaks not installed; skipped (install for release — see docs/THREAT-MODEL.md)" >&2
 fi
 
-echo "OK: Hub Dev network dependency and URL gates passed."
+echo "OK: PC Command | Dev network dependency and URL gates passed."

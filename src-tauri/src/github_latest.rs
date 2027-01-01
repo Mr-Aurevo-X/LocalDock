@@ -182,7 +182,7 @@ pub fn allowlisted_release_url(url: &str) -> Result<String, String> {
     if url == REPO_PAGE || is_release_url(url) {
         return Ok(url.to_string());
     }
-    Err("only the Hub Dev GitHub repo / releases URLs are allowed".to_string())
+    Err("only the PC Command | Dev GitHub repo / releases URLs are allowed".to_string())
 }
 
 #[cfg(test)]

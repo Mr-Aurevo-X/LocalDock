@@ -10,7 +10,7 @@ UI = Path(__file__).resolve().parent.parent / "ui"
 def test_title_bar_shows_name_and_version_slot():
     html = (UI / "index.html").read_text("utf-8")
     bar = re.search(r'<header class="tool-titlebar".*?</header>', html, re.S).group(0)
-    assert re.search(r'>Hub Dev<span class="hub-tool-version" id="hubVersion"[^>]*></span>', bar)
+    assert re.search(r'>PC Command \| Dev<span class="hub-tool-version" id="hubVersion"[^>]*></span>', bar)
     assert "Mr-Aurevo-X" not in bar and not re.search(r"\bMX\b", bar)
     app = (UI / "app.js").read_text("utf-8")
     assert 'call("get_app_version")' in app and 'getElementById("hubVersion")' in app

@@ -526,7 +526,7 @@ async function loadLegal(doc) {
   try {
     const res = await fetch(file, { cache: "no-store" });
     let text = res.ok ? await res.text() : t("aboutLegalLoadFail", { file });
-    text = text.replace(/\{\{PRODUCT\}\}/g, "Hub Dev");
+    text = text.replace(/\{\{PRODUCT\}\}/g, "PC Command | Dev");
     els.aboutLegalBody.hidden = false;
     els.aboutLegalBody.textContent = text;
   } catch {

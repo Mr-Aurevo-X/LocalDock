@@ -1,6 +1,6 @@
 # Release channels
 
-Hub Dev ships through the GitHub Releases of this repository:
+PC Command | Dev ships through the GitHub Releases of this repository:
 
 **https://github.com/MrAurevo/Hub-Dev/releases**
 

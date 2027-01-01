@@ -1,6 +1,6 @@
-# Third-party notices — Hub Dev
+# Third-party notices — PC Command | Dev
 
-Hub Dev is licensed under GPL-3.0-or-later (see `LICENSE`). It is built from
+PC Command | Dev is licensed under GPL-3.0-or-later (see `LICENSE`). It is built from
 third-party components that keep their own licenses. All of them are compatible
 with the GPL. This file lists what ships inside the Windows build.
 

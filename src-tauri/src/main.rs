@@ -624,7 +624,7 @@ fn open_release(url: Option<String>) -> CommandResult<()> {
 fn pick_folder() -> CommandResult<Option<String>> {
     #[cfg(windows)]
     {
-        let picked = rfd::FileDialog::new().set_title("Hub Dev").pick_folder();
+        let picked = rfd::FileDialog::new().set_title("PC Command | Dev").pick_folder();
         Ok(picked.map(|path| display_path(&path)))
     }
 
@@ -635,7 +635,7 @@ fn pick_folder() -> CommandResult<Option<String>> {
 
     #[cfg(not(any(windows, target_os = "linux")))]
     {
-        let picked = rfd::FileDialog::new().set_title("Hub Dev").pick_folder();
+        let picked = rfd::FileDialog::new().set_title("PC Command | Dev").pick_folder();
         Ok(picked.map(|path| display_path(&path)))
     }
 }
@@ -655,7 +655,7 @@ fn pick_folder_linux() -> CommandResult<Option<String>> {
             vec![
                 "--file-selection".into(),
                 "--directory".into(),
-                "--title=Hub Dev".into(),
+                "--title=PC Command | Dev".into(),
                 format!("--filename={home}/"),
             ],
         ),
@@ -716,7 +716,7 @@ fn export_snippets(state: State<'_, AppState>) -> CommandResult<bool> {
     #[cfg(windows)]
     {
         let picked = rfd::FileDialog::new()
-            .set_title("Hub Dev")
+            .set_title("PC Command | Dev")
             .set_file_name("snippets.json")
             .add_filter("JSON", &["json"])
             .save_file();

@@ -21,7 +21,7 @@ if exist "target\debug\localdock.exe" (
 
 where cargo >nul 2>&1
 if errorlevel 1 (
-  echo cargo introuvable. Installe Rust, ou compile Hub Dev d'abord.
+  echo cargo introuvable. Installe Rust, ou compile PC Command Dev d'abord.
   pause
   exit /b 1
 )

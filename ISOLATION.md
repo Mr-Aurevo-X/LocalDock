@@ -1,6 +1,6 @@
 # Isolated runtime (Windows)
 
-Hub Dev is a **Windows desktop** app built with **Tauri v2**: a small native Rust binary that renders its HTML/JS UI with the **Microsoft Edge WebView2 Runtime** (built into Windows 10/11). It needs no Python and no admin rights. It only talks to loopback addresses (`127.0.0.1`) of the dev servers you register, plus the optional GitHub version check.
+PC Command | Dev is a **Windows desktop** app built with **Tauri v2**: a small native Rust binary that renders its HTML/JS UI with the **Microsoft Edge WebView2 Runtime** (built into Windows 10/11). It needs no Python and no admin rights. It only talks to loopback addresses (`127.0.0.1`) of the dev servers you register, plus the optional GitHub version check.
 
 A Linux Docker image cannot run it. Isolation means a **frozen Windows runtime**, not a container OS swap.
 

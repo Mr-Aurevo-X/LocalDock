@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Hub Dev desktop window with core IPC and frameless chrome.",
+  "description": "PC Command | Dev desktop window with core IPC and frameless chrome.",
   "windows": ["main"],
   "permissions": [
     "core:default",

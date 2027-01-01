@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Mr-Aurevo-X
 name: Feature request
-description: Suggest an idea for Hub Dev.
+description: Suggest an idea for PC Command | Dev.
 labels: [enhancement]
 body:
   - type: markdown
     attributes:
       value: |
-        Ideas are welcome. Hub Dev stays local-only: features that add a network service,
+        Ideas are welcome. PC Command | Dev stays local-only: features that add a network service,
         an account or telemetry will not be added.
   - type: textarea
     id: problem

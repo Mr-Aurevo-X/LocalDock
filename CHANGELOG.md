@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Hub Dev is now called PC Command | Dev**, like the other PC Command apps. It is the same app: installing this
+  version updates Hub Dev and keeps your registered apps.
 - The project page is now https://github.com/MrAurevo/Hub-Dev. The old address still leads there.
 
 ## 0.3.0
