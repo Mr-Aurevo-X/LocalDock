@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.3
+
+- Vite, Next and Uvicorn projects started through a `package.json` script (npm, pnpm, yarn or bun) now get the local
+  address, so they listen on this PC only (127.0.0.1). Scripts that chain several commands, use workspace or folder
+  options, or already set an address are left as they are.
+- The open button now finds a server that only answers on `localhost` (IPv6).
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 0.3.2
 
 - **Hub Dev is now called PC Command | Dev**, like the other PC Command apps. It is the same app: installing this
