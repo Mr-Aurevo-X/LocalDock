@@ -95,9 +95,9 @@ pub fn parse_node_invocation(script: &str) -> Option<(String, Vec<String>)> {
     ))
 }
 
-fn read_package_script(cwd: &Path, name: &str) -> Option<String> {
+pub(crate) fn read_package_script(cwd: &Path, name: &str) -> Option<String> {
     let raw = std::fs::read_to_string(cwd.join("package.json")).ok()?;
-    let json: Value = serde_json::from_str(&raw).ok()?;
+    let json: Value = serde_json::from_str(raw.trim_start_matches('\u{feff}')).ok()?;
     json.get("scripts")?.get(name)?.as_str().map(str::to_string)
 }
 

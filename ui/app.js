@@ -226,6 +226,14 @@ function renderRoots() {
   }
 }
 
+// Left alone, Vite listens on "localhost", which Windows resolves to ::1: nothing
+// answers on 127.0.0.1 then.
+function loopbackUrl(port, listeners) {
+  const mine = listeners.filter((row) => row.port === port);
+  const ipv4 = mine.some((row) => row.addr === "127.0.0.1" || row.addr === "0.0.0.0");
+  return `http://${mine.length && !ipv4 ? "localhost" : "127.0.0.1"}:${port}`;
+}
+
 function renderApps() {
   clear(els.apps);
   const apps = state.registry?.apps || [];
@@ -278,7 +286,7 @@ function renderApps() {
       const open = tag("button", "", t("openPort", { port: app.preferred_port }));
       open.type = "button";
       open.addEventListener("click", () =>
-        call("open_loopback", { url: `http://127.0.0.1:${app.preferred_port}` }),
+        call("open_loopback", { url: loopbackUrl(app.preferred_port, state.ports) }),
       );
       actions.append(open);
     }

@@ -35,7 +35,7 @@ impl ProcessManager {
         validate_command(&command)?;
 
         let (env_pairs, final_args) = if app.force_loopback {
-            loopback_env::apply_loopback(&command, &args, app.preferred_port)
+            loopback_env::apply_loopback_in(&app.cwd, &command, &args, app.preferred_port)
         } else {
             (Vec::new(), args)
         };
